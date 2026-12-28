@@ -3,62 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusPill — Stay Locked In Without Aggressive Blockers</title>
+  <title>FocusPill — Deep Work That Protects Itself</title>
   <meta name="description" content="A sleek floating focus pill for Chrome that pops up when you switch tabs, reminds you what you're working on, and gently pulls you back from distractions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090a0e;
-      --surface: #12141b;
-      --surface-2: #191c26;
+      --bg: #08090d;
+      --surface: #11131a;
+      --surface-2: #181b25;
       --border: rgba(255, 255, 255, 0.09);
       --text: #f4f4f5;
       --muted: #a1a1aa;
       --emerald: #10b981;
       --amber: #f59e0b;
+      --red: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background:
-        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.09), transparent 34%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
+    .serif-italic {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
     .container {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 9, 13, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 0;
+      height: 66px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       text-decoration: none;
       color: #ffffff;
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
@@ -67,240 +85,538 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 26px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       transition: color 0.15s ease;
     }
 
     .nav-links a:hover { color: #ffffff; }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 64px 0 44px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+    .nav-cta {
+      padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 22px;
+      background: #ffffff;
+      color: #090a0e !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    h1 {
-      font-size: clamp(36px, 6vw, 58px);
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* ============================================================
+       HERO — Rubicbox-inspired Asymmetric Split + Stacked Deck + Bottom 4-Stage Bar
+       ============================================================ */
+    .hero-wrap {
+      position: relative;
+      padding: 58px 0 42px;
+      background:
+        radial-gradient(ellipse 60% 55% at 82% 28%, rgba(16, 185, 129, 0.16), transparent 68%),
+        radial-gradient(ellipse 48% 50% at 14% 12%, rgba(245, 158, 11, 0.08), transparent 65%),
+        radial-gradient(circle at 60% 85%, rgba(239, 68, 68, 0.06), transparent 55%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 430px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(40px, 5.4vw, 62px);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.08;
-      max-width: 780px;
-      margin: 0 auto 18px;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 20px;
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-copy h1 .serif-italic {
+      font-size: 1.12em;
+      color: #6ee7b7;
+      font-weight: 400;
     }
 
-    .subtitle {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 30px;
+    .hero-sub {
+      font-size: 16.5px;
+      color: #b4b4be;
+      max-width: 470px;
+      margin-bottom: 10px;
     }
 
-    .cta-row {
+    .hero-sub-strong {
+      font-size: 15.5px;
+      color: #e4e4e7;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
       display: flex;
-      justify-content: center;
-      gap: 12px;
+      align-items: center;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .btn {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       padding: 13px 22px;
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
       text-decoration: none;
-      cursor: pointer;
       border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.3);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-link {
+      color: #d4d4d8;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
+    .btn-link:hover { color: #ffffff; text-decoration-color: #6ee7b7; }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: #e4e4e7;
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #222633;
-    }
-
-    .sub-note {
-      margin-top: 12px;
+    .hero-meta {
+      margin-top: 18px;
       font-size: 12.5px;
       color: #71717a;
     }
 
-    /* Interactive Demo Browser */
-    .demo-section {
-      padding: 20px 0 72px;
+    /* Right: Stacked Deck + Breathing Ambient Orb */
+    .hero-deck-col {
+      position: relative;
+      padding-top: 22px;
     }
 
-    .demo-hint {
-      text-align: center;
-      font-size: 13px;
-      color: #6ee7b7;
-      font-weight: 600;
-      margin-bottom: 14px;
+    .ambient-orb {
+      position: absolute;
+      top: -12px;
+      right: -18px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #34d399, #059669 58%, rgba(5, 150, 105, 0.05) 100%);
+      filter: blur(2px);
+      opacity: 0.72;
+      animation: orb-breathe 5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease;
     }
 
-    .browser-window {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    .ambient-orb.stage-amber {
+      background: radial-gradient(circle at 35% 35%, #fbbf24, #d97706 60%, rgba(217, 119, 6, 0.05) 100%);
     }
 
-    .browser-chrome {
+    .ambient-orb.stage-red {
+      background: radial-gradient(circle at 35% 35%, #f87171, #dc2626 60%, rgba(220, 38, 38, 0.05) 100%);
+    }
+
+    @keyframes orb-breathe {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.07) translateY(-6px); }
+    }
+
+    .deck-tabs-peek {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      background: #0d0f14;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      gap: 8px;
+      padding-left: 18px;
+      margin-bottom: -10px;
     }
 
-    .traffic-lights {
-      display: flex;
-      gap: 7px;
-      margin-right: 6px;
-    }
-
-    .tl { width: 11px; height: 11px; border-radius: 50%; }
-    .tl.r { background: #ef4444; }
-    .tl.y { background: #f59e0b; }
-    .tl.g { background: #10b981; }
-
-    .browser-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btab {
+    .deck-peek {
+      height: 22px;
+      padding: 0 14px;
+      border-radius: 10px 10px 0 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      opacity: 0.65;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .btab:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+    .deck-peek:hover { opacity: 0.95; transform: translateY(-2px); }
+    .deck-peek.p-emerald { background: #065f46; }
+    .deck-peek.p-amber { background: #92400e; }
+    .deck-peek.p-red { background: #991b1b; }
 
-    .btab.active {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: #ffffff;
-    }
-
-    .browser-viewport {
+    .deck-card {
       position: relative;
-      min-height: 330px;
-      padding: 28px;
-      background: linear-gradient(180deg, #131620, #0f1118);
+      z-index: 2;
+      background: rgba(17, 19, 26, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 320px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
     }
 
-    .mock-page h3 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .mock-page p {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 520px;
-    }
-
-    .mock-code {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #0b0d12;
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      color: #a7f3d0;
-      max-width: 480px;
-    }
-
-    .mock-feed {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      max-width: 520px;
-    }
-
-    .mock-thumb {
-      height: 82px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #27272a, #18181b);
-      border: 1px solid var(--border);
+    .deck-topbar {
       display: flex;
-      align-items: flex-end;
-      padding: 8px 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 18px;
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .deck-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .deck-url {
+      font-size: 12px;
+      color: #a1a1aa;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .deck-stage-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .deck-context-note {
+      font-size: 13px;
+      color: #a1a1aa;
+      line-height: 1.5;
+    }
+
+    .deck-context-note strong { color: #ffffff; }
+
+    .deck-pill-showcase {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+
+    /* Bottom 4-Stage Interactive Switcher (Rubicbox-inspired) */
+    .stage-bar {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stage-btn {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      padding: 13px 15px 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: #a1a1aa;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-btn:hover { background: rgba(255, 255, 255, 0.06); color: #e4e4e7; }
+
+    .stage-btn.active {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
-      color: #d4d4d8;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
-    /* Live Floating Pill inside Demo */
-    .demo-pill-anchor {
+    .stage-desc {
+      font-size: 12.5px;
+      color: #a1a1aa;
+      line-height: 1.35;
+    }
+
+    .stage-btn.active .stage-desc { color: #d4d4d8; }
+
+    .stage-progress {
       position: absolute;
-      bottom: 22px;
-      right: 22px;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--emerald);
     }
 
+    .stage-btn[data-color="amber"] .stage-progress { background: var(--amber); }
+    .stage-btn[data-color="red"] .stage-progress { background: var(--red); }
+
+    .stage-btn.active .stage-progress {
+      animation: fillProgress 4.8s linear forwards;
+    }
+
+    @keyframes fillProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* ============================================================
+       HOW IT WORKS — HelloVenue-inspired 12-Col Interactive Stepper
+       ============================================================ */
+    .how-section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .how-heading {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 40px;
+      color: #ffffff;
+    }
+
+    .how-heading .serif-italic {
+      color: #6ee7b7;
+      font-size: 1.12em;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .how-step-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      opacity: 0.62;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .how-step-btn:hover { opacity: 0.9; background: rgba(255, 255, 255, 0.025); }
+
+    .how-step-btn.active {
+      opacity: 1;
+      background: var(--surface);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .how-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--emerald);
+    }
+
+    .how-step-btn[data-accent="amber"] .how-top-bar { background: var(--amber); }
+    .how-step-btn[data-accent="red"] .how-top-bar { background: var(--red); }
+
+    .how-step-btn.active .how-top-bar {
+      animation: fillProgress 5.5s linear forwards;
+    }
+
+    .how-step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .how-step-btn[data-accent="amber"] .how-step-meta { color: #fbbf24; }
+    .how-step-btn[data-accent="red"] .how-step-meta { color: #f87171; }
+
+    .how-step-tag {
+      color: #a1a1aa;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .how-step-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .how-step-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Right Preview Stage (HelloVenue-inspired elevated live frame) */
+    .how-preview {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 26px;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .how-preview-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .preview-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .step-chip.emerald { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .step-chip.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .step-chip.red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .preview-sub-chip {
+      font-size: 12px;
+      color: #a1a1aa;
+      font-weight: 600;
+    }
+
+    .preview-stage-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .how-preview-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .how-preview-footer span {
+      font-size: 12.5px;
+      color: #a1a1aa;
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    /* ============================================================
+       SHARED LIVE FOCUSPILL COMPONENTS (Exact Extension Styling!)
+       ============================================================ */
     .fp-beam-wrap {
       position: relative;
       padding: 2px;
@@ -311,9 +627,15 @@
     }
 
     .fp-beam-wrap.fp-beam-card { border-radius: 19px; }
+    .fp-beam-wrap.fp-beam-amber { box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.24); }
+    .fp-beam-wrap.fp-beam-red {
+      box-shadow: 0 16px 46px rgba(220, 38, 38, 0.52), 0 0 28px rgba(239, 68, 68, 0.45);
+      animation: dangerPulse 1s ease-in-out infinite;
+    }
 
-    .fp-beam-wrap.fp-beam-amber {
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.24);
+    @keyframes dangerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
 
     .fp-beam-wrap::before {
@@ -350,6 +672,19 @@
       animation-duration: 2.2s;
     }
 
+    .fp-beam-wrap.fp-beam-red::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 190deg,
+        rgba(239, 68, 68, 0.55) 260deg,
+        #f87171 320deg,
+        #ffffff 352deg,
+        transparent 360deg
+      );
+      animation-duration: 1.3s;
+    }
+
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -364,13 +699,13 @@
       padding: 10px 14px;
       border-radius: 999px;
       background: rgba(18, 18, 22, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
     }
 
     .fp-beam-wrap .fp-pill,
-    .fp-beam-wrap .fp-card {
-      border-color: transparent;
-    }
+    .fp-beam-wrap .fp-card { border-color: transparent; }
+
+    .fp-beam-wrap.fp-beam-red .fp-pill { background: rgba(153, 27, 27, 0.96); }
 
     .fp-dot {
       width: 9px;
@@ -378,11 +713,7 @@
       border-radius: 50%;
       background: #10b981;
       box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
-    }
-
-    .fp-dot.amber {
-      background: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+      flex-shrink: 0;
     }
 
     .fp-icon-badge {
@@ -395,13 +726,15 @@
       align-items: center;
       justify-content: center;
       font-size: 12px;
+      flex-shrink: 0;
     }
 
     .fp-icon-badge.amber { border-color: rgba(245, 158, 11, 0.7); }
+    .fp-icon-badge.red { border-color: rgba(254, 202, 202, 0.85); }
 
     .fp-label {
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #a1a1aa;
@@ -409,20 +742,25 @@
       line-height: 1.2;
     }
 
+    .fp-beam-red .fp-label { color: #fecaca; }
+
     .fp-task {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #ffffff;
     }
 
     .fp-timer {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       padding: 4px 8px;
       border-radius: 999px;
+      color: #ffffff;
     }
+
+    .fp-beam-red .fp-timer { background: rgba(255, 255, 255, 0.22); }
 
     .fp-back-btn {
       padding: 6px 11px;
@@ -431,17 +769,21 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
+
+    .fp-beam-red .fp-back-btn { background: #ffffff; color: #991b1b; }
 
     .fp-card {
       position: relative;
       z-index: 1;
-      width: 300px;
-      padding: 15px;
+      width: 340px;
+      max-width: 100%;
+      padding: 15px 16px;
       border-radius: 17px;
       background: rgba(18, 18, 22, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -452,7 +794,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #fbbf24;
     }
 
@@ -467,7 +809,7 @@
 
     .fp-card-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
     .fp-card-actions .fp-back-btn {
@@ -477,56 +819,64 @@
     }
 
     .fp-snooze {
-      padding: 9px 11px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06);
       color: #d4d4d8;
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    /* Stats & Features */
-    .section {
-      padding: 40px 0 64px;
+    .fp-inline-row {
+      display: flex;
+      gap: 7px;
     }
 
-    .section-title {
-      text-align: center;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 32px;
+    .fp-fake-input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-size: 12.5px;
     }
 
-    .grid-3 {
+    /* Science / Why Strip */
+    .science-section {
+      padding: 72px 0;
+    }
+
+    .science-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .info-card {
+    .science-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 24px;
     }
 
-    .big-num {
-      font-size: 34px;
+    .science-num {
+      font-size: 36px;
       font-weight: 800;
       color: #6ee7b7;
       letter-spacing: -0.03em;
       margin-bottom: 6px;
     }
 
-    .info-card h3 {
+    .science-card h3 {
       font-size: 16px;
       margin-bottom: 6px;
     }
 
-    .info-card p {
-      font-size: 14px;
+    .science-card p {
+      font-size: 13.5px;
       color: var(--muted);
     }
 
@@ -542,85 +892,175 @@
       font-size: 13px;
     }
 
-    footer a {
-      color: #a1a1aa;
-      text-decoration: none;
-    }
-
+    footer a { color: #a1a1aa; text-decoration: none; }
     footer a:hover { color: #ffffff; }
+
+    @media (max-width: 900px) {
+      .hero-stage, .how-grid, .science-grid { grid-template-columns: 1fr; }
+      .stage-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
-        FocusPill
-      </a>
-      <div class="nav-links">
-        <a href="#demo">Live Demo</a>
-        <a href="#why">Why It Works</a>
-        <a href="./privacy.html">Privacy</a>
-      </div>
-    </nav>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">
+          <span class="brand-dot"></span>
+          FocusPill
+        </a>
+        <div class="nav-links">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#science">Why It Works</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="#how-it-works" class="nav-cta" id="nav-cta-chrome">Add to Chrome →</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="badge">✨ Free Chrome Extension • 100% Local &amp; Private</div>
-      <h1><span class="gradient-text">Stop drifting across tabs.<br />Keep your goal floating in sight.</span></h1>
-      <p class="subtitle">
-        FocusPill is a gentle, Wispr Flow–inspired floating focus pill for Chrome. It stays quiet while you work—and lights up with a rotating border beam the moment you drift away.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#demo" id="cta-chrome">Add to Chrome — It's Free</a>
-        <a class="btn btn-secondary" href="#demo">Try Interactive Demo ↓</a>
-      </div>
-      <p class="sub-note">Works on Chrome, Brave, Arc, and Edge • No account required</p>
-    </section>
-
-    <section class="demo-section" id="demo">
-      <div class="demo-hint">👇 Click the tabs below to feel how FocusPill reacts in real time</div>
-      <div class="browser-window">
-        <div class="browser-chrome">
-          <div class="traffic-lights">
-            <span class="tl r"></span>
-            <span class="tl y"></span>
-            <span class="tl g"></span>
+  <!-- RUBICBOX-INSPIRED ASYMMETRIC SPLIT HERO -->
+  <section class="hero-wrap">
+    <div class="container">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <h1>Deep work that<br /><span class="serif-italic">protects itself.</span></h1>
+          <p class="hero-sub">
+            FocusPill brings your current goal into every tab you open—staying quiet while you work, and gently pulling you back the second you drift.
+          </p>
+          <p class="hero-sub-strong">
+            No harsh site blockers. 100% local in your browser.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#how-it-works" id="cta-chrome">Add to Chrome — Free →</a>
+            <a class="btn-link" href="#how-it-works">See how it works</a>
           </div>
-          <div class="browser-tabs">
-            <button class="btab active" data-tab="work">💻 LeetCode (Work Tab)</button>
-            <button class="btab" data-tab="other">📄 Random Article</button>
-            <button class="btab" data-tab="distraction">▶️ YouTube (Distraction)</button>
-          </div>
+          <p class="hero-meta">Works on Chrome, Brave, Arc &amp; Edge • Zero accounts • Zero tracking</p>
         </div>
 
-        <div class="browser-viewport">
-          <div class="mock-page" id="mock-page"></div>
-          <div class="demo-pill-anchor" id="demo-pill-anchor"></div>
+        <div class="hero-deck-col">
+          <div class="ambient-orb" id="hero-orb"></div>
+          <div class="deck-tabs-peek">
+            <span class="deck-peek p-emerald" data-jump="1">Drift Beam</span>
+            <span class="deck-peek p-amber" data-jump="2">Nudge Card</span>
+            <span class="deck-peek p-red" data-jump="3">10s Auto-Close</span>
+          </div>
+          <div class="deck-card">
+            <div class="deck-topbar">
+              <div class="deck-dots"><span></span><span></span><span></span></div>
+              <span class="deck-url" id="hero-url">leetcode.com/problems/two-sum</span>
+            </div>
+            <div class="deck-stage-body">
+              <p class="deck-context-note" id="hero-note"></p>
+              <div class="deck-pill-showcase" id="hero-pill-slot"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="why">
-      <h2 class="section-title">Built around how human attention actually works</h2>
-      <div class="grid-3">
-        <div class="info-card">
-          <div class="big-num">47 sec</div>
+      <!-- 4-STAGE BOTTOM PROGRESS SWITCHER -->
+      <div class="stage-bar" id="hero-stage-bar">
+        <button class="stage-btn active" data-stage="0" data-color="emerald">
+          <div class="stage-top"><span>01 · Pin</span><span class="stage-check">●</span></div>
+          <div class="stage-desc">Tell FocusPill your task — pins your Work Tab</div>
+          <div class="stage-progress"></div>
+        </button>
+        <button class="stage-btn" data-stage="1" data-color="emerald">
+          <div class="stage-top"><span>02 · Drift</span><span class="stage-check"></span></div>
+          <div class="stage-desc">Rotating emerald beam &amp; Work Tab icon appear</div>
+          <div class="stage-progress"></div>
+        </button>
+        <button class="stage-btn" data-stage="2" data-color="amber">
+          <div class="stage-top"><span>03 · Nudge</span><span class="stage-check"></span></div>
+          <div class="stage-desc">Amber distraction alert on YouTube, X &amp; IG</div>
+          <div class="stage-progress"></div>
+        </button>
+        <button class="stage-btn" data-stage="3" data-color="red">
+          <div class="stage-top"><span>04 · Auto-Close</span><span class="stage-check"></span></div>
+          <div class="stage-desc">5m break counts down, turns red at 10s &amp; closes</div>
+          <div class="stage-progress"></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELLOVENUE-INSPIRED 12-COL INTERACTIVE "HOW IT WORKS" STEPPER -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <div class="eyebrow-pill">How It Works</div>
+      <h2 class="how-heading">From scattered tabs to deep flow. <span class="serif-italic">In three steps.</span></h2>
+
+      <div class="how-grid">
+        <!-- Left 5 Cols: Interactive Stepper with Top Progress Line -->
+        <div class="how-steps" id="how-steps">
+          <button class="how-step-btn active" data-how="0" data-accent="emerald">
+            <div class="how-top-bar"></div>
+            <div class="how-step-meta">
+              <span>01 · Pin Your Goal</span>
+              <span class="how-step-tag">Zero Friction</span>
+            </div>
+            <div class="how-step-title">Type your task right on the page</div>
+            <div class="how-step-desc">No hunting for toolbar icons. Answer the sleek floating prompt and FocusPill automatically pins your current tab as your Work Tab.</div>
+          </button>
+
+          <button class="how-step-btn" data-how="1" data-accent="amber">
+            <div class="how-top-bar"></div>
+            <div class="how-step-meta">
+              <span>02 · Catch Tab Drift</span>
+              <span class="how-step-tag">Rotating Beam</span>
+            </div>
+            <div class="how-step-title">Visual anchor follows you everywhere</div>
+            <div class="how-step-desc">Switch away from work? Your Work Tab's icon + rotating light beam wakes up in the corner. One click (or Cmd+Shift+Y) teleports you back.</div>
+          </button>
+
+          <button class="how-step-btn" data-how="2" data-accent="red">
+            <div class="how-top-bar"></div>
+            <div class="how-step-meta">
+              <span>03 · Mindful 5m Break</span>
+              <span class="how-step-tag">10s Red Alert</span>
+            </div>
+            <div class="how-step-title">Take 5 minutes — then auto-close</div>
+            <div class="how-step-desc">Click "5m → Close" on YouTube or X. The countdown ticks down live, pulses crimson red at the last 10 seconds, then closes the tab &amp; returns you to work.</div>
+          </button>
+        </div>
+
+        <!-- Right 7 Cols: Dynamic Live UI Preview Stage -->
+        <div class="how-preview">
+          <div class="how-preview-body" id="how-preview-body"></div>
+          <div class="how-preview-footer">
+            <span>100% local in your browser • Free Chrome Extension</span>
+            <a class="btn-primary btn-sm" href="#cta-chrome">Get FocusPill for Chrome →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH STRIP -->
+  <section class="science-section" id="science">
+    <div class="container">
+      <div class="science-grid">
+        <div class="science-card">
+          <div class="science-num">47 sec</div>
           <h3>Average screen span</h3>
-          <p>Research shows knowledge workers switch screens every 47 seconds—mostly from unconscious self-interruption.</p>
+          <p>Research by Dr. Gloria Mark shows knowledge workers switch screens every 47 seconds—mostly from unconscious self-interruption.</p>
         </div>
-        <div class="info-card">
-          <div class="big-num">23 min</div>
+        <div class="science-card">
+          <div class="science-num">23 min</div>
           <h3>Refocus penalty</h3>
-          <p>One quick social media tab check costs an average of 23 minutes to regain deep flow state.</p>
+          <p>One quick social media check costs an average of 23 minutes to regain deep flow because of attention residue.</p>
         </div>
-        <div class="info-card">
-          <div class="big-num">1 click</div>
-          <h3>Gentle pull back</h3>
-          <p>Instead of frustrating hard blockers, FocusPill shows your Work Tab's icon and teleports you straight back.</p>
+        <div class="science-card">
+          <div class="science-num">100%</div>
+          <h3>Private &amp; local</h3>
+          <p>No accounts, no backend servers, no analytics. Your tasks, tabs, and focus stats stay strictly inside Chrome local storage.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <div class="container">
     <footer>
       <span>© 2026 FocusPill — Built for deep work.</span>
       <a href="./privacy.html">Privacy Policy (100% Local Data)</a>
@@ -628,37 +1068,28 @@
   </div>
 
   <script>
-    const mockPage = document.getElementById("mock-page");
-    const pillAnchor = document.getElementById("demo-pill-anchor");
-    const tabBtns = document.querySelectorAll(".btab");
-    let currentTab = "work";
-
-    function renderDemo(tab) {
-      currentTab = tab;
-      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-
-      if (tab === "work") {
-        mockPage.innerHTML = `
-          <h3>💻 Two Sum — LeetCode</h3>
-          <p>You're in flow on your pinned Work Tab. Notice how FocusPill stays completely calm and static in the corner so it never distracts you.</p>
-          <div class="mock-code">function twoSum(nums, target) {<br/>&nbsp;&nbsp;const map = new Map();<br/>&nbsp;&nbsp;// Focus mode active...<br/>}</div>
-        `;
-        pillAnchor.innerHTML = `
+    /* ================= HERO 4-STAGE DECK ================= */
+    const heroStages = [
+      {
+        url: "leetcode.com/problems/two-sum",
+        orb: "",
+        note: "<strong>On your Work Tab:</strong> FocusPill stays calm and static in the corner so you stay completely locked in.",
+        pill: `
           <div class="fp-pill">
             <span class="fp-dot"></span>
             <div>
               <span class="fp-label">Working on (this tab)</span>
               <span class="fp-task">LeetCode — Two Sum</span>
             </div>
-            <span class="fp-timer">23:37</span>
+            <span class="fp-timer">24:15</span>
           </div>
-        `;
-      } else if (tab === "other") {
-        mockPage.innerHTML = `
-          <h3>📄 10 Productivity Hacks You Didn't Need Right Now</h3>
-          <p>You switched away from your Work Tab. FocusPill wakes up with a smooth <strong>emerald rotating border beam</strong> and your Work Tab's icon so you can jump right back.</p>
-        `;
-        pillAnchor.innerHTML = `
+        `
+      },
+      {
+        url: "news.ycombinator.com",
+        orb: "",
+        note: "<strong>Switched to another tab:</strong> A smooth emerald beam orbits the border with your Work Tab's icon &amp; 1-click return.",
+        pill: `
           <div class="fp-beam-wrap">
             <div class="fp-pill">
               <div class="fp-icon-badge">💻</div>
@@ -666,26 +1097,22 @@
                 <span class="fp-label">Working on</span>
                 <span class="fp-task">LeetCode — Two Sum</span>
               </div>
-              <span class="fp-timer">23:34</span>
-              <button class="fp-back-btn" id="demo-back">← Back</button>
+              <span class="fp-timer">24:09</span>
+              <button class="fp-back-btn" onclick="setHeroStage(0)">← Back</button>
             </div>
           </div>
-        `;
-      } else {
-        mockPage.innerHTML = `
-          <h3>▶️ YouTube — Recommended Feed</h3>
-          <p>You drifted to a distraction site. FocusPill expands with a warm <strong>amber rotating beam</strong> to gently interrupt autopilot.</p>
-          <div class="mock-feed">
-            <div class="mock-thumb">Top 10 Mechanical Keyboards</div>
-            <div class="mock-thumb">Day in the Life of a Dev</div>
-          </div>
-        `;
-        pillAnchor.innerHTML = `
+        `
+      },
+      {
+        url: "x.com/home",
+        orb: "stage-amber",
+        note: "<strong>Drifted to social media:</strong> An amber rotating beam expands to interrupt autopilot—jump back or take a timed 5m break.",
+        pill: `
           <div class="fp-beam-wrap fp-beam-card fp-beam-amber">
             <div class="fp-card">
               <div class="fp-card-top">
-                <span>● Drifted to youtube.com?</span>
-                <span class="fp-timer">23:31</span>
+                <span>● Drifted to x.com?</span>
+                <span class="fp-timer">23:52</span>
               </div>
               <div class="fp-card-box">
                 <div class="fp-icon-badge amber">💻</div>
@@ -695,22 +1122,158 @@
                 </div>
               </div>
               <div class="fp-card-actions">
-                <button class="fp-back-btn" id="demo-back">← Back to Work</button>
-                <button class="fp-snooze" id="demo-snooze">5m Break</button>
+                <button class="fp-back-btn" onclick="setHeroStage(0)">← Back to Work</button>
+                <button class="fp-snooze" onclick="setHeroStage(3)">5m → Close</button>
               </div>
             </div>
           </div>
-        `;
+        `
+      },
+      {
+        url: "x.com/home — closing in 00:08",
+        orb: "stage-red",
+        note: "<strong>Final 10 seconds of your break:</strong> The entire pill turns crimson red &amp; pulses before closing the distraction tab automatically.",
+        pill: `
+          <div class="fp-beam-wrap fp-beam-red">
+            <div class="fp-pill">
+              <div class="fp-icon-badge red">💻</div>
+              <div>
+                <span class="fp-label">Closing tab in...</span>
+                <span class="fp-task">LeetCode — Two Sum</span>
+              </div>
+              <span class="fp-timer">00:08</span>
+              <button class="fp-back-btn" onclick="setHeroStage(0)">← Back</button>
+            </div>
+          </div>
+        `
       }
+    ];
 
-      const backBtn = document.getElementById("demo-back");
-      if (backBtn) backBtn.addEventListener("click", () => renderDemo("work"));
-      const snoozeBtn = document.getElementById("demo-snooze");
-      if (snoozeBtn) snoozeBtn.addEventListener("click", () => renderDemo("other"));
+    let heroIdx = 0;
+    let heroTimer = null;
+    const heroOrb = document.getElementById("hero-orb");
+    const heroUrl = document.getElementById("hero-url");
+    const heroNote = document.getElementById("hero-note");
+    const heroSlot = document.getElementById("hero-pill-slot");
+    const stageBtns = document.querySelectorAll(".stage-btn");
+
+    function setHeroStage(idx, resetTimer = true) {
+      heroIdx = idx;
+      const data = heroStages[idx];
+      heroOrb.className = `ambient-orb ${data.orb}`;
+      heroUrl.textContent = data.url;
+      heroNote.innerHTML = data.note;
+      heroSlot.innerHTML = data.pill;
+
+      stageBtns.forEach((btn, i) => {
+        btn.classList.remove("active");
+        void btn.offsetWidth; // restart progress animation
+        if (i === idx) btn.classList.add("active");
+        const check = btn.querySelector(".stage-check");
+        check.textContent = i < idx ? "✓" : i === idx ? "●" : "";
+      });
+
+      if (resetTimer) {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => setHeroStage((heroIdx + 1) % heroStages.length, false), 4800);
+      }
     }
 
-    tabBtns.forEach((btn) => btn.addEventListener("click", () => renderDemo(btn.dataset.tab)));
-    renderDemo("work");
+    stageBtns.forEach((btn) => btn.addEventListener("click", () => setHeroStage(Number(btn.dataset.stage))));
+    document.querySelectorAll(".deck-peek").forEach((el) =>
+      el.addEventListener("click", () => setHeroStage(Number(el.dataset.jump)))
+    );
+    setHeroStage(0);
+
+    /* ================= HOW IT WORKS 3-STEP STEPPER ================= */
+    const howPanels = [
+      `
+        <div class="preview-pill-row">
+          <span class="step-chip emerald">Step 01 · Instant Pin</span>
+          <span class="preview-sub-chip">Auto-captures Work Tab icon</span>
+        </div>
+        <div class="preview-stage-center">
+          <div class="fp-card">
+            <div class="fp-card-top" style="color:#ffffff;">
+              <span style="display:flex;align-items:center;gap:8px;"><span class="fp-dot"></span> What are you working on?</span>
+              <span style="color:#71717a;">×</span>
+            </div>
+            <div class="fp-inline-row">
+              <div class="fp-fake-input">Finish Q3 Product Pitch Deck</div>
+              <button class="fp-back-btn" style="border-radius:9px;padding:8px 14px;" onclick="setHowStep(1)">Focus</button>
+            </div>
+            <div style="font-size:11px;color:#71717a;">Pins this tab as your Work Tab so you can jump back anytime.</div>
+          </div>
+        </div>
+      `,
+      `
+        <div class="preview-pill-row">
+          <span class="step-chip amber">Step 02 · Rotating Light Beam</span>
+          <span class="preview-sub-chip">Breaks banner blindness</span>
+        </div>
+        <div class="preview-stage-center" style="flex-direction:column;gap:16px;">
+          <div class="fp-beam-wrap">
+            <div class="fp-pill">
+              <div class="fp-icon-badge">📊</div>
+              <div>
+                <span class="fp-label">Working on</span>
+                <span class="fp-task">Finish Q3 Product Pitch Deck</span>
+              </div>
+              <span class="fp-timer">21:40</span>
+              <button class="fp-back-btn" onclick="setHowStep(0)">← Back</button>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:#a1a1aa;text-align:center;">
+            Press <code style="color:#e4e4e7;background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:5px;">Cmd+Shift+Y</code> from any tab to return instantly
+          </div>
+        </div>
+      `,
+      `
+        <div class="preview-pill-row">
+          <span class="step-chip red">Step 03 · 10-Second Red Alert</span>
+          <span class="preview-sub-chip">Auto-closes distraction tab</span>
+        </div>
+        <div class="preview-stage-center" style="flex-direction:column;gap:16px;">
+          <div class="fp-beam-wrap fp-beam-red">
+            <div class="fp-pill">
+              <div class="fp-icon-badge red">📊</div>
+              <div>
+                <span class="fp-label">Closing tab in...</span>
+                <span class="fp-task">Finish Q3 Product Pitch Deck</span>
+              </div>
+              <span class="fp-timer">00:07</span>
+              <button class="fp-back-btn" onclick="setHowStep(0)">← Back</button>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:#fca5a5;text-align:center;">
+            At 00:00, YouTube closes automatically &amp; teleports you back to your slides.
+          </div>
+        </div>
+      `
+    ];
+
+    let howIdx = 0;
+    let howTimer = null;
+    const howBtns = document.querySelectorAll(".how-step-btn");
+    const howBody = document.getElementById("how-preview-body");
+
+    function setHowStep(idx, resetTimer = true) {
+      howIdx = idx;
+      howBody.innerHTML = howPanels[idx];
+      howBtns.forEach((btn, i) => {
+        btn.classList.remove("active");
+        void btn.offsetWidth;
+        if (i === idx) btn.classList.add("active");
+      });
+
+      if (resetTimer) {
+        clearInterval(howTimer);
+        howTimer = setInterval(() => setHowStep((howIdx + 1) % howPanels.length, false), 5500);
+      }
+    }
+
+    howBtns.forEach((btn) => btn.addEventListener("click", () => setHowStep(Number(btn.dataset.how))));
+    setHowStep(0);
   </script>
 </body>
 </html>
