@@ -241,33 +241,35 @@
 
     .deck-tabs-peek {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       gap: 8px;
-      padding-left: 18px;
-      margin-bottom: -10px;
+      padding-left: 4px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .deck-peek {
-      height: 22px;
-      padding: 0 14px;
-      border-radius: 10px 10px 0 0;
-      font-size: 10.5px;
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      color: rgba(255, 255, 255, 0.85);
-      opacity: 0.65;
+      color: #ffffff;
+      opacity: 0.78;
       cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .deck-peek:hover { opacity: 0.95; transform: translateY(-2px); }
-    .deck-peek.p-emerald { background: #065f46; }
-    .deck-peek.p-amber { background: #92400e; }
-    .deck-peek.p-red { background: #991b1b; }
+    .deck-peek:hover { opacity: 1; transform: translateY(-1px); }
+    .deck-peek.p-emerald { background: rgba(6, 95, 70, 0.85); }
+    .deck-peek.p-amber { background: rgba(146, 64, 14, 0.85); }
+    .deck-peek.p-red { background: rgba(153, 27, 27, 0.85); }
 
     .deck-card {
       position: relative;
@@ -895,6 +897,73 @@
     footer a { color: #a1a1aa; text-decoration: none; }
     footer a:hover { color: #ffffff; }
 
+    /* Install Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #13151e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 { font-size: 18px; font-weight: 700; }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #d4d4d8;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-box p { font-size: 13.5px; color: #a1a1aa; margin-bottom: 16px; }
+
+    .modal-steps {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px 14px 30px;
+      font-size: 13px;
+      color: #d4d4d8;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-steps code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #6ee7b7;
+    }
+
     @media (max-width: 900px) {
       .hero-stage, .how-grid, .science-grid { grid-template-columns: 1fr; }
       .stage-bar { grid-template-columns: repeat(2, 1fr); }
@@ -914,7 +983,7 @@
           <a href="#how-it-works">How It Works</a>
           <a href="#science">Why It Works</a>
           <a href="./privacy.html">Privacy</a>
-          <a href="#how-it-works" class="nav-cta" id="nav-cta-chrome">Add to Chrome →</a>
+          <a href="#" class="nav-cta js-install-chrome" id="nav-cta-chrome">Add to Chrome →</a>
         </div>
       </nav>
     </div>
@@ -933,7 +1002,7 @@
             No harsh site blockers. 100% local in your browser.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#how-it-works" id="cta-chrome">Add to Chrome — Free →</a>
+            <a class="btn-primary js-install-chrome" href="#" id="cta-chrome">Add to Chrome — Free →</a>
             <a class="btn-link" href="#how-it-works">See how it works</a>
           </div>
           <p class="hero-meta">Works on Chrome, Brave, Arc &amp; Edge • Zero accounts • Zero tracking</p>
@@ -1030,7 +1099,7 @@
           <div class="how-preview-body" id="how-preview-body"></div>
           <div class="how-preview-footer">
             <span>100% local in your browser • Free Chrome Extension</span>
-            <a class="btn-primary btn-sm" href="#cta-chrome">Get FocusPill for Chrome →</a>
+            <a class="btn-primary btn-sm js-install-chrome" href="#">Get FocusPill for Chrome →</a>
           </div>
         </div>
       </div>
@@ -1067,7 +1136,45 @@
     </footer>
   </div>
 
+  <!-- Install Modal (auto-redirects once CHROME_STORE_URL is set) -->
+  <div class="modal-backdrop" id="install-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Install FocusPill for Chrome</h3>
+        <button class="modal-close" id="modal-close-btn">×</button>
+      </div>
+      <p>FocusPill is currently in Chrome Web Store review. You can install the early-access build right now in 20 seconds:</p>
+      <ol class="modal-steps">
+        <li>Download and unzip <code>focus-pill-v0.1.0.zip</code> below.</li>
+        <li>Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the unzipped folder.</li>
+      </ol>
+      <a class="btn-primary" style="width:100%;justify-content:center;" href="./downloads/focus-pill-v0.1.0.zip" download>
+        Download FocusPill v0.1.0 (.zip) ↓
+      </a>
+    </div>
+  </div>
+
   <script>
+    // Once approved on Chrome Web Store, paste your live listing URL here:
+    const CHROME_STORE_URL = "";
+
+    const installModal = document.getElementById("install-modal");
+    document.querySelectorAll(".js-install-chrome").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (CHROME_STORE_URL) {
+          window.open(CHROME_STORE_URL, "_blank", "noopener");
+        } else {
+          installModal.classList.add("open");
+        }
+      });
+    });
+    document.getElementById("modal-close-btn").addEventListener("click", () => installModal.classList.remove("open"));
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) installModal.classList.remove("open");
+    });
+
     /* ================= HERO 4-STAGE DECK ================= */
     const heroStages = [
       {
