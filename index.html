@@ -276,68 +276,232 @@
     .deck-card {
       position: relative;
       z-index: 2;
-      background: rgba(17, 19, 26, 0.94);
+      background: rgba(15, 17, 23, 0.96);
       backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 22px;
-      padding: 20px;
-      min-height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
 
-    .deck-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
+    .deck-chrome-bar {
+      background: #0b0d12;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 18px;
+      padding: 10px 14px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
     }
 
     .deck-dots {
       display: flex;
       gap: 6px;
+      padding-bottom: 11px;
+      flex-shrink: 0;
     }
 
     .deck-dots span {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .deck-dots .tl-r { background: #ff5f57; box-shadow: 0 0 6px rgba(255, 95, 87, 0.45); }
+    .deck-dots .tl-y { background: #febc2e; box-shadow: 0 0 6px rgba(254, 188, 46, 0.45); }
+    .deck-dots .tl-g { background: #28c840; box-shadow: 0 0 6px rgba(40, 200, 64, 0.45); }
+
+    .deck-browser-tabs {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .deck-btab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px 9px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #71717a;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .deck-btab:hover { color: #d4d4d8; background: rgba(255, 255, 255, 0.04); }
+
+    .deck-btab.active {
+      color: #ffffff;
+      background: #141721;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .deck-address-bar {
+      background: #141721;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .deck-url {
-      font-size: 12px;
+      flex: 1;
+      font-size: 11.5px;
       color: #a1a1aa;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 4px 12px;
+      background: #0b0d12;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .deck-stage-body {
+      position: relative;
       flex: 1;
+      padding: 18px 18px 82px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      min-height: 278px;
+    }
+
+    /* Realistic Mini-Page Mockups inside Hero Browser */
+    .mini-code-card {
+      background: #0c0e14;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+
+    .mini-code-head {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-badge-pass {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .c-kw { color: #c084fc; }
+    .c-fn { color: #60a5fa; }
+    .c-cm { color: #71717a; }
+    .c-num { color: #fbbf24; }
+
+    .mini-hn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mini-hn-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .mini-hn-up {
+      font-size: 10px;
+      color: #fb923c;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+
+    .mini-hn-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e4e4e7;
+      line-height: 1.35;
+    }
+
+    .mini-hn-meta {
+      font-size: 10.5px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .mini-x-post {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0.72;
+    }
+
+    .mini-x-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .mini-x-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mini-x-body {
+      font-size: 12.5px;
+      color: #d4d4d8;
+      line-height: 1.45;
+    }
+
+    .mini-x-actions {
+      display: flex;
       gap: 18px;
+      margin-top: 9px;
+      font-size: 11px;
+      color: #71717a;
     }
-
-    .deck-context-note {
-      font-size: 13px;
-      color: #a1a1aa;
-      line-height: 1.5;
-    }
-
-    .deck-context-note strong { color: #ffffff; }
 
     .deck-pill-showcase {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 5;
       display: flex;
       justify-content: flex-end;
-      padding-top: 8px;
     }
 
     /* Bottom 4-Stage Interactive Switcher (Rubicbox-inspired) */
@@ -1018,12 +1182,23 @@
             <span class="deck-peek p-red" data-jump="3">10s Auto-Close</span>
           </div>
           <div class="deck-card">
-            <div class="deck-topbar">
-              <div class="deck-dots"><span></span><span></span><span></span></div>
-              <span class="deck-url" id="hero-url">leetcode.com/problems/two-sum</span>
+            <div class="deck-chrome-bar">
+              <div class="deck-dots">
+                <span class="tl-r"></span>
+                <span class="tl-y"></span>
+                <span class="tl-g"></span>
+              </div>
+              <div class="deck-browser-tabs" id="hero-btabs">
+                <button class="deck-btab active" data-btab="0">💻 LeetCode</button>
+                <button class="deck-btab" data-btab="1">📰 Hacker News</button>
+                <button class="deck-btab" data-btab="2">𝕏 Home / X</button>
+              </div>
+            </div>
+            <div class="deck-address-bar">
+              <span class="deck-url">🔒 <span id="hero-url">leetcode.com/problems/two-sum</span></span>
             </div>
             <div class="deck-stage-body">
-              <p class="deck-context-note" id="hero-note"></p>
+              <div id="hero-page-ui"></div>
               <div class="deck-pill-showcase" id="hero-pill-slot"></div>
             </div>
           </div>
@@ -1181,8 +1356,22 @@
     const heroStages = [
       {
         url: "leetcode.com/problems/two-sum",
+        activeTab: 0,
         orb: "",
-        note: "<strong>On your Work Tab:</strong> FocusPill stays calm and static in the corner so you stay completely locked in.",
+        pageUi: `
+          <div class="mini-code-card">
+            <div class="mini-code-head">
+              <span>1. Two Sum — JavaScript</span>
+              <span class="mini-badge-pass">● Work Tab Pinned</span>
+            </div>
+            <div><span class="c-kw">function</span> <span class="c-fn">twoSum</span>(nums, target) {</div>
+            <div>&nbsp;&nbsp;<span class="c-kw">const</span> seen = <span class="c-kw">new</span> Map();</div>
+            <div>&nbsp;&nbsp;<span class="c-kw">for</span> (<span class="c-kw">let</span> i = <span class="c-num">0</span>; i &lt; nums.length; i++) {</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cm">// Deep focus active — pill stays calm</span></div>
+            <div>&nbsp;&nbsp;}</div>
+            <div>}</div>
+          </div>
+        `,
         pill: `
           <div class="fp-pill">
             <span class="fp-dot"></span>
@@ -1196,8 +1385,26 @@
       },
       {
         url: "news.ycombinator.com",
+        activeTab: 1,
         orb: "",
-        note: "<strong>Switched to another tab:</strong> A smooth emerald beam orbits the border with your Work Tab's icon &amp; 1-click return.",
+        pageUi: `
+          <div class="mini-hn-list">
+            <div class="mini-hn-row">
+              <span class="mini-hn-up">▲ 412</span>
+              <div>
+                <div class="mini-hn-title">Why switching tabs costs 23 minutes of deep focus</div>
+                <div class="mini-hn-meta">148 comments • 2 hours ago</div>
+              </div>
+            </div>
+            <div class="mini-hn-row">
+              <span class="mini-hn-up">▲ 289</span>
+              <div>
+                <div class="mini-hn-title">Show HN: FocusPill — Wispr Flow-style floating focus reminder</div>
+                <div class="mini-hn-meta">94 comments • 3 hours ago</div>
+              </div>
+            </div>
+          </div>
+        `,
         pill: `
           <div class="fp-beam-wrap">
             <div class="fp-pill">
@@ -1214,8 +1421,21 @@
       },
       {
         url: "x.com/home",
+        activeTab: 2,
         orb: "stage-amber",
-        note: "<strong>Drifted to social media:</strong> An amber rotating beam expands to interrupt autopilot—jump back or take a timed 5m break.",
+        pageUi: `
+          <div class="mini-x-post">
+            <div class="mini-x-head">
+              <div class="mini-x-avatar">A</div>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">Alex Rivera</div>
+                <div style="font-size:11px;color:#71717a;">@alexbuilds • 14m</div>
+              </div>
+            </div>
+            <div class="mini-x-body">Opened X for "just 10 seconds" while solving LeetCode and somehow lost 40 minutes scrolling...</div>
+            <div class="mini-x-actions"><span>💬 42</span><span>🔁 118</span><span>♥ 1.2K</span></div>
+          </div>
+        `,
         pill: `
           <div class="fp-beam-wrap fp-beam-card fp-beam-amber">
             <div class="fp-card">
@@ -1239,9 +1459,21 @@
         `
       },
       {
-        url: "x.com/home — closing in 00:08",
+        url: "x.com/home — auto-closing in 00:08",
+        activeTab: 2,
         orb: "stage-red",
-        note: "<strong>Final 10 seconds of your break:</strong> The entire pill turns crimson red &amp; pulses before closing the distraction tab automatically.",
+        pageUi: `
+          <div class="mini-x-post" style="border-color:rgba(239,68,68,0.28);">
+            <div class="mini-x-head">
+              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">X</div>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">5-minute break ending</div>
+                <div style="font-size:11px;color:#fca5a5;">This tab will auto-close at 00:00</div>
+              </div>
+            </div>
+            <div class="mini-x-body">FocusPill turns crimson red at the final 10 seconds, then closes x.com and teleports you straight back to LeetCode.</div>
+          </div>
+        `,
         pill: `
           <div class="fp-beam-wrap fp-beam-red">
             <div class="fp-pill">
@@ -1262,17 +1494,20 @@
     let heroTimer = null;
     const heroOrb = document.getElementById("hero-orb");
     const heroUrl = document.getElementById("hero-url");
-    const heroNote = document.getElementById("hero-note");
+    const heroPageUi = document.getElementById("hero-page-ui");
     const heroSlot = document.getElementById("hero-pill-slot");
     const stageBtns = document.querySelectorAll(".stage-btn");
+    const heroBtabs = document.querySelectorAll(".deck-btab");
 
     function setHeroStage(idx, resetTimer = true) {
       heroIdx = idx;
       const data = heroStages[idx];
       heroOrb.className = `ambient-orb ${data.orb}`;
       heroUrl.textContent = data.url;
-      heroNote.innerHTML = data.note;
+      heroPageUi.innerHTML = data.pageUi;
       heroSlot.innerHTML = data.pill;
+
+      heroBtabs.forEach((t, i) => t.classList.toggle("active", i === data.activeTab));
 
       stageBtns.forEach((btn, i) => {
         btn.classList.remove("active");
@@ -1289,6 +1524,7 @@
     }
 
     stageBtns.forEach((btn) => btn.addEventListener("click", () => setHeroStage(Number(btn.dataset.stage))));
+    heroBtabs.forEach((btn) => btn.addEventListener("click", () => setHeroStage(Number(btn.dataset.btab))));
     document.querySelectorAll(".deck-peek").forEach((el) =>
       el.addEventListener("click", () => setHeroStage(Number(el.dataset.jump)))
     );
