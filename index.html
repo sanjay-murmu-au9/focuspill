@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusPill — Deep Work That Protects Itself</title>
+  <title>FocusPill — Stop Getting Distracted. Get More Work Done.</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
-  <meta name="description" content="A sleek floating focus pill for Chrome that pops up when you switch tabs, reminds you what you're working on, and gently pulls you back from distractions." />
+  <meta name="description" content="FocusPill helps you stay focused by gently reminding you what you're working on whenever you visit distracting websites." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1135,6 +1135,17 @@
       .stage-bar { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.nav-cta) { display: none; }
     }
+
+    @media (max-width: 600px) {
+      .stage-bar { grid-template-columns: 1fr; }
+      .hero-wrap { padding: 36px 0 32px; }
+      .deck-stage-body { padding: 14px 14px 92px; }
+      .deck-pill-showcase { right: 10px; bottom: 12px; left: 10px; }
+      .fp-card { width: 100%; }
+      .fp-pill { max-width: 100%; gap: 8px; padding: 8px 11px; }
+      .how-section { padding: 56px 0; }
+      .how-preview-body { padding: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -1160,26 +1171,26 @@
     <div class="container">
       <div class="hero-stage">
         <div class="hero-copy">
-          <h1>Deep work that<br /><span class="serif-italic">protects itself.</span></h1>
+          <h1>Stop getting distracted.<br /><span class="serif-italic">Get more work done.</span></h1>
           <p class="hero-sub">
-            FocusPill brings your current goal into every tab you open—staying quiet while you work, and gently pulling you back the second you drift.
+            FocusPill helps you stay focused by gently reminding you what you're working on whenever you drift to distracting sites like YouTube, Instagram, or X.
           </p>
           <p class="hero-sub-strong">
-            No harsh site blockers. 100% local in your browser.
+            No frustrating website blockers. 100% private on your computer.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary js-install-chrome" href="#" id="cta-chrome">Add to Chrome — Free →</a>
+            <a class="btn-primary js-install-chrome" href="#" id="cta-chrome">Add to Chrome — It's Free →</a>
             <a class="btn-link" href="#how-it-works">See how it works</a>
           </div>
-          <p class="hero-meta">Works on Chrome, Brave, Arc &amp; Edge • Zero accounts • Zero tracking</p>
+          <p class="hero-meta">Free Chrome Extension • No sign-up required • Private by design</p>
         </div>
 
         <div class="hero-deck-col">
           <div class="ambient-orb" id="hero-orb"></div>
           <div class="deck-tabs-peek">
-            <span class="deck-peek p-emerald" data-jump="1">Drift Beam</span>
-            <span class="deck-peek p-amber" data-jump="2">Nudge Card</span>
-            <span class="deck-peek p-red" data-jump="3">10s Auto-Close</span>
+            <span class="deck-peek p-emerald" data-jump="1">Gentle Reminder</span>
+            <span class="deck-peek p-amber" data-jump="2">Distraction Alert</span>
+            <span class="deck-peek p-red" data-jump="3">5m Auto-Close</span>
           </div>
           <div class="deck-card">
             <div class="deck-chrome-bar">
@@ -1189,13 +1200,13 @@
                 <span class="tl-g"></span>
               </div>
               <div class="deck-browser-tabs" id="hero-btabs">
-                <button class="deck-btab active" data-btab="0">💻 LeetCode</button>
-                <button class="deck-btab" data-btab="1">📰 Hacker News</button>
-                <button class="deck-btab" data-btab="2">𝕏 Home / X</button>
+                <button class="deck-btab active" data-btab="0">📄 Project Report</button>
+                <button class="deck-btab" data-btab="1">📰 News</button>
+                <button class="deck-btab" data-btab="2">▶️ YouTube</button>
               </div>
             </div>
             <div class="deck-address-bar">
-              <span class="deck-url">🔒 <span id="hero-url">leetcode.com/problems/two-sum</span></span>
+              <span class="deck-url">🔒 <span id="hero-url">docs.google.com/document/project-report</span></span>
             </div>
             <div class="deck-stage-body">
               <div id="hero-page-ui"></div>
@@ -1208,23 +1219,23 @@
       <!-- 4-STAGE BOTTOM PROGRESS SWITCHER -->
       <div class="stage-bar" id="hero-stage-bar">
         <button class="stage-btn active" data-stage="0" data-color="emerald">
-          <div class="stage-top"><span>01 · Pin</span><span class="stage-check">●</span></div>
-          <div class="stage-desc">Tell FocusPill your task — pins your Work Tab</div>
+          <div class="stage-top"><span>01 · Choose Task</span><span class="stage-check">●</span></div>
+          <div class="stage-desc">Type what you want to work on right on your tab</div>
           <div class="stage-progress"></div>
         </button>
         <button class="stage-btn" data-stage="1" data-color="emerald">
-          <div class="stage-top"><span>02 · Drift</span><span class="stage-check"></span></div>
-          <div class="stage-desc">Rotating emerald beam &amp; Work Tab icon appear</div>
+          <div class="stage-top"><span>02 · Stay Aware</span><span class="stage-check"></span></div>
+          <div class="stage-desc">A glowing reminder follows you if you switch tabs</div>
           <div class="stage-progress"></div>
         </button>
         <button class="stage-btn" data-stage="2" data-color="amber">
-          <div class="stage-top"><span>03 · Nudge</span><span class="stage-check"></span></div>
-          <div class="stage-desc">Amber distraction alert on YouTube, X &amp; IG</div>
+          <div class="stage-top"><span>03 · Catch Drift</span><span class="stage-check"></span></div>
+          <div class="stage-desc">Friendly nudge when you open YouTube, X, or IG</div>
           <div class="stage-progress"></div>
         </button>
         <button class="stage-btn" data-stage="3" data-color="red">
-          <div class="stage-top"><span>04 · Auto-Close</span><span class="stage-check"></span></div>
-          <div class="stage-desc">5m break counts down, turns red at 10s &amp; closes</div>
+          <div class="stage-top"><span>04 · 5-Min Break</span><span class="stage-check"></span></div>
+          <div class="stage-desc">Counts down, turns red at 10s, then closes the tab</div>
           <div class="stage-progress"></div>
         </button>
       </div>
@@ -1235,7 +1246,7 @@
   <section class="how-section" id="how-it-works">
     <div class="container">
       <div class="eyebrow-pill">How It Works</div>
-      <h2 class="how-heading">From scattered tabs to deep flow. <span class="serif-italic">In three steps.</span></h2>
+      <h2 class="how-heading">Stay focused all day. <span class="serif-italic">In three simple steps.</span></h2>
 
       <div class="how-grid">
         <!-- Left 5 Cols: Interactive Stepper with Top Progress Line -->
@@ -1243,31 +1254,31 @@
           <button class="how-step-btn active" data-how="0" data-accent="emerald">
             <div class="how-top-bar"></div>
             <div class="how-step-meta">
-              <span>01 · Pin Your Goal</span>
-              <span class="how-step-tag">Zero Friction</span>
+              <span>01 · Choose Your Task</span>
+              <span class="how-step-tag">Takes 3 seconds</span>
             </div>
-            <div class="how-step-title">Type your task right on the page</div>
-            <div class="how-step-desc">No hunting for toolbar icons. Answer the sleek floating prompt and FocusPill automatically pins your current tab as your Work Tab.</div>
+            <div class="how-step-title">Choose what you want to work on</div>
+            <div class="how-step-desc">Type your current task—like "Finish Presentation" or "Study Chapter 4"—right into the small box. FocusPill remembers that tab as your main workspace.</div>
           </button>
 
           <button class="how-step-btn" data-how="1" data-accent="amber">
             <div class="how-top-bar"></div>
             <div class="how-step-meta">
-              <span>02 · Catch Tab Drift</span>
-              <span class="how-step-tag">Rotating Beam</span>
+              <span>02 · Gentle Reminder</span>
+              <span class="how-step-tag">Friendly, never harsh</span>
             </div>
-            <div class="how-step-title">Visual anchor follows you everywhere</div>
-            <div class="how-step-desc">Switch away from work? Your Work Tab's icon + rotating light beam wakes up in the corner. One click (or Cmd+Shift+Y) teleports you back.</div>
+            <div class="how-step-title">Get a gentle reminder when you get distracted</div>
+            <div class="how-step-desc">If you open YouTube, Instagram, or another tab out of habit, a small glowing pill pops up in the corner to remind you what you planned to finish.</div>
           </button>
 
           <button class="how-step-btn" data-how="2" data-accent="red">
             <div class="how-top-bar"></div>
             <div class="how-step-meta">
-              <span>03 · Mindful 5m Break</span>
-              <span class="how-step-tag">10s Red Alert</span>
+              <span>03 · Back to Work</span>
+              <span class="how-step-tag">1-Click Return</span>
             </div>
-            <div class="how-step-title">Take 5 minutes — then auto-close</div>
-            <div class="how-step-desc">Click "5m → Close" on YouTube or X. The countdown ticks down live, pulses crimson red at the last 10 seconds, then closes the tab &amp; returns you to work.</div>
+            <div class="how-step-title">Return to work and stay productive</div>
+            <div class="how-step-desc">Click "Back to Work" to jump straight back to your task—or take a timed 5-minute break that turns red in the last 10 seconds and closes the distraction tab for you.</div>
           </button>
         </div>
 
@@ -1275,32 +1286,32 @@
         <div class="how-preview">
           <div class="how-preview-body" id="how-preview-body"></div>
           <div class="how-preview-footer">
-            <span>100% local in your browser • Free Chrome Extension</span>
-            <a class="btn-primary btn-sm js-install-chrome" href="#">Get FocusPill for Chrome →</a>
+            <span>Free Chrome Extension • Private on your computer</span>
+            <a class="btn-primary btn-sm js-install-chrome" href="#">Add to Chrome — Free →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RESEARCH STRIP -->
+  <!-- RESEARCH & PRIVACY STRIP -->
   <section class="science-section" id="science">
     <div class="container">
       <div class="science-grid">
         <div class="science-card">
           <div class="science-num">47 sec</div>
-          <h3>Average screen span</h3>
-          <p>Research by Dr. Gloria Mark shows knowledge workers switch screens every 47 seconds—mostly from unconscious self-interruption.</p>
+          <h3>How fast distractions happen</h3>
+          <p>Studies show most people switch tabs or screens every 47 seconds—often opening social media without even realizing it.</p>
         </div>
         <div class="science-card">
           <div class="science-num">23 min</div>
-          <h3>Refocus penalty</h3>
-          <p>One quick social media check costs an average of 23 minutes to regain deep flow because of attention residue.</p>
+          <h3>Time lost per distraction</h3>
+          <p>Checking one quick video or feed takes an average of 23 minutes to fully get your concentration back.</p>
         </div>
         <div class="science-card">
           <div class="science-num">100%</div>
-          <h3>Private &amp; local</h3>
-          <p>No accounts, no backend servers, no analytics. Your tasks, tabs, and focus stats stay strictly inside Chrome local storage.</p>
+          <h3>Your browsing stays private</h3>
+          <p>FocusPill runs entirely on your own computer. No accounts, no tracking—we never see or store the websites you visit.</p>
         </div>
       </div>
     </div>
@@ -1308,26 +1319,26 @@
 
   <div class="container">
     <footer>
-      <span>© 2026 FocusPill — Built for deep work.</span>
-      <a href="./privacy.html">Privacy Policy (100% Local Data)</a>
+      <span>© 2026 FocusPill — Simple focus for everyday work.</span>
+      <a href="./privacy.html">Privacy Policy (Your Data Stays on Your Device)</a>
     </footer>
   </div>
 
-  <!-- Install Modal (auto-redirects once CHROME_STORE_URL is set) -->
+  <!-- Beginner-Friendly Install Modal -->
   <div class="modal-backdrop" id="install-modal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Install FocusPill for Chrome</h3>
+        <h3>Get FocusPill for Chrome</h3>
         <button class="modal-close" id="modal-close-btn">×</button>
       </div>
-      <p>FocusPill is currently in Chrome Web Store review. You can install the early-access build right now in 20 seconds:</p>
+      <p>FocusPill is currently being reviewed for the Chrome Web Store. You can try it right now in 3 easy steps (takes less than 1 minute):</p>
       <ol class="modal-steps">
-        <li>Download and unzip <code>focus-pill-v0.1.0.zip</code> below.</li>
-        <li>Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li>
-        <li>Click <strong>Load unpacked</strong> and select the unzipped folder.</li>
+        <li>Click the green button below to download <strong>FocusPill</strong>, then double-click the file to unzip it.</li>
+        <li>Open a new Chrome tab, type <code>chrome://extensions</code> in the address bar, and turn on <strong>Developer mode</strong> (top-right switch).</li>
+        <li>Click <strong>Load unpacked</strong> (top-left) and choose the unzipped FocusPill folder. Done!</li>
       </ol>
       <a class="btn-primary" style="width:100%;justify-content:center;" href="./downloads/focus-pill-v0.1.0.zip" download>
-        Download FocusPill v0.1.0 (.zip) ↓
+        Download FocusPill (Free) ↓
       </a>
     </div>
   </div>
@@ -1355,21 +1366,17 @@
     /* ================= HERO 4-STAGE DECK ================= */
     const heroStages = [
       {
-        url: "leetcode.com/problems/two-sum",
+        url: "docs.google.com/document/project-report",
         activeTab: 0,
         orb: "",
         pageUi: `
-          <div class="mini-code-card">
+          <div class="mini-code-card" style="font-family:'Plus Jakarta Sans',sans-serif;">
             <div class="mini-code-head">
-              <span>1. Two Sum — JavaScript</span>
-              <span class="mini-badge-pass">● Work Tab Pinned</span>
+              <span>📄 Q3 Project Proposal</span>
+              <span class="mini-badge-pass">● Main Work Tab</span>
             </div>
-            <div><span class="c-kw">function</span> <span class="c-fn">twoSum</span>(nums, target) {</div>
-            <div>&nbsp;&nbsp;<span class="c-kw">const</span> seen = <span class="c-kw">new</span> Map();</div>
-            <div>&nbsp;&nbsp;<span class="c-kw">for</span> (<span class="c-kw">let</span> i = <span class="c-num">0</span>; i &lt; nums.length; i++) {</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cm">// Deep focus active — pill stays calm</span></div>
-            <div>&nbsp;&nbsp;}</div>
-            <div>}</div>
+            <div style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:6px;">1. Executive Summary</div>
+            <div style="font-size:12px;color:#a1a1aa;line-height:1.55;">Our goal this quarter is to launch on schedule and cut wasted meeting time by 30%. FocusPill stays quiet in the corner while you write.</div>
           </div>
         `,
         pill: `
@@ -1377,30 +1384,30 @@
             <span class="fp-dot"></span>
             <div>
               <span class="fp-label">Working on (this tab)</span>
-              <span class="fp-task">LeetCode — Two Sum</span>
+              <span class="fp-task">Finish Project Report</span>
             </div>
             <span class="fp-timer">24:15</span>
           </div>
         `
       },
       {
-        url: "news.ycombinator.com",
+        url: "bbc.com/news/technology",
         activeTab: 1,
         orb: "",
         pageUi: `
           <div class="mini-hn-list">
             <div class="mini-hn-row">
-              <span class="mini-hn-up">▲ 412</span>
+              <span class="mini-hn-up">📰</span>
               <div>
-                <div class="mini-hn-title">Why switching tabs costs 23 minutes of deep focus</div>
-                <div class="mini-hn-meta">148 comments • 2 hours ago</div>
+                <div class="mini-hn-title">Why checking just one extra tab breaks your concentration</div>
+                <div class="mini-hn-meta">Technology • 4 min read</div>
               </div>
             </div>
             <div class="mini-hn-row">
-              <span class="mini-hn-up">▲ 289</span>
+              <span class="mini-hn-up">💡</span>
               <div>
-                <div class="mini-hn-title">Show HN: FocusPill — Wispr Flow-style floating focus reminder</div>
-                <div class="mini-hn-meta">94 comments • 3 hours ago</div>
+                <div class="mini-hn-title">Simple habits that help remote workers finish by 5 PM</div>
+                <div class="mini-hn-meta">Worklife • 3 min read</div>
               </div>
             </div>
           </div>
@@ -1408,10 +1415,10 @@
         pill: `
           <div class="fp-beam-wrap">
             <div class="fp-pill">
-              <div class="fp-icon-badge">💻</div>
+              <div class="fp-icon-badge">📄</div>
               <div>
                 <span class="fp-label">Working on</span>
-                <span class="fp-task">LeetCode — Two Sum</span>
+                <span class="fp-task">Finish Project Report</span>
               </div>
               <span class="fp-timer">24:09</span>
               <button class="fp-back-btn" onclick="setHeroStage(0)">← Back</button>
@@ -1420,34 +1427,33 @@
         `
       },
       {
-        url: "x.com/home",
+        url: "youtube.com/watch",
         activeTab: 2,
         orb: "stage-amber",
         pageUi: `
           <div class="mini-x-post">
             <div class="mini-x-head">
-              <div class="mini-x-avatar">A</div>
+              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#dc2626);">▶</div>
               <div>
-                <div style="font-size:12.5px;font-weight:700;color:#fff;">Alex Rivera</div>
-                <div style="font-size:11px;color:#71717a;">@alexbuilds • 14m</div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">YouTube — Recommended for you</div>
+                <div style="font-size:11px;color:#71717a;">12M views • 18:42</div>
               </div>
             </div>
-            <div class="mini-x-body">Opened X for "just 10 seconds" while solving LeetCode and somehow lost 40 minutes scrolling...</div>
-            <div class="mini-x-actions"><span>💬 42</span><span>🔁 118</span><span>♥ 1.2K</span></div>
+            <div class="mini-x-body">You opened YouTube for "just one quick video" — FocusPill gently reminds you of your report so you don't lose an hour.</div>
           </div>
         `,
         pill: `
           <div class="fp-beam-wrap fp-beam-card fp-beam-amber">
             <div class="fp-card">
               <div class="fp-card-top">
-                <span>● Drifted to x.com?</span>
+                <span>● Drifted to youtube.com?</span>
                 <span class="fp-timer">23:52</span>
               </div>
               <div class="fp-card-box">
-                <div class="fp-icon-badge amber">💻</div>
+                <div class="fp-icon-badge amber">📄</div>
                 <div>
                   <span class="fp-label">Currently working on</span>
-                  <span class="fp-task">LeetCode — Two Sum</span>
+                  <span class="fp-task">Finish Project Report</span>
                 </div>
               </div>
               <div class="fp-card-actions">
@@ -1459,28 +1465,28 @@
         `
       },
       {
-        url: "x.com/home — auto-closing in 00:08",
+        url: "youtube.com — closing in 00:08",
         activeTab: 2,
         orb: "stage-red",
         pageUi: `
           <div class="mini-x-post" style="border-color:rgba(239,68,68,0.28);">
             <div class="mini-x-head">
-              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">X</div>
+              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">⏰</div>
               <div>
-                <div style="font-size:12.5px;font-weight:700;color:#fff;">5-minute break ending</div>
-                <div style="font-size:11px;color:#fca5a5;">This tab will auto-close at 00:00</div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">Your 5-minute break is ending</div>
+                <div style="font-size:11px;color:#fca5a5;">This tab will close automatically at 00:00</div>
               </div>
             </div>
-            <div class="mini-x-body">FocusPill turns crimson red at the final 10 seconds, then closes x.com and teleports you straight back to LeetCode.</div>
+            <div class="mini-x-body">In the final 10 seconds, FocusPill turns bright red so you're ready—then closes YouTube and takes you straight back to your report.</div>
           </div>
         `,
         pill: `
           <div class="fp-beam-wrap fp-beam-red">
             <div class="fp-pill">
-              <div class="fp-icon-badge red">💻</div>
+              <div class="fp-icon-badge red">📄</div>
               <div>
                 <span class="fp-label">Closing tab in...</span>
-                <span class="fp-task">LeetCode — Two Sum</span>
+                <span class="fp-task">Finish Project Report</span>
               </div>
               <span class="fp-timer">00:08</span>
               <button class="fp-back-btn" onclick="setHeroStage(0)">← Back</button>
@@ -1534,8 +1540,8 @@
     const howPanels = [
       `
         <div class="preview-pill-row">
-          <span class="step-chip emerald">Step 01 · Instant Pin</span>
-          <span class="preview-sub-chip">Auto-captures Work Tab icon</span>
+          <span class="step-chip emerald">Step 01 · Choose Your Task</span>
+          <span class="preview-sub-chip">Remembers your main tab</span>
         </div>
         <div class="preview-stage-center">
           <div class="fp-card">
@@ -1544,17 +1550,17 @@
               <span style="color:#71717a;">×</span>
             </div>
             <div class="fp-inline-row">
-              <div class="fp-fake-input">Finish Q3 Product Pitch Deck</div>
+              <div class="fp-fake-input">Finish Presentation Slides</div>
               <button class="fp-back-btn" style="border-radius:9px;padding:8px 14px;" onclick="setHowStep(1)">Focus</button>
             </div>
-            <div style="font-size:11px;color:#71717a;">Pins this tab as your Work Tab so you can jump back anytime.</div>
+            <div style="font-size:11px;color:#71717a;">Saves this tab as your main workspace so you can return anytime.</div>
           </div>
         </div>
       `,
       `
         <div class="preview-pill-row">
-          <span class="step-chip amber">Step 02 · Rotating Light Beam</span>
-          <span class="preview-sub-chip">Breaks banner blindness</span>
+          <span class="step-chip amber">Step 02 · Gentle Reminder</span>
+          <span class="preview-sub-chip">Catches distractions kindly</span>
         </div>
         <div class="preview-stage-center" style="flex-direction:column;gap:16px;">
           <div class="fp-beam-wrap">
@@ -1562,21 +1568,21 @@
               <div class="fp-icon-badge">📊</div>
               <div>
                 <span class="fp-label">Working on</span>
-                <span class="fp-task">Finish Q3 Product Pitch Deck</span>
+                <span class="fp-task">Finish Presentation Slides</span>
               </div>
               <span class="fp-timer">21:40</span>
               <button class="fp-back-btn" onclick="setHowStep(0)">← Back</button>
             </div>
           </div>
           <div style="font-size:12.5px;color:#a1a1aa;text-align:center;">
-            Press <code style="color:#e4e4e7;background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:5px;">Cmd+Shift+Y</code> from any tab to return instantly
+            Click <strong>← Back</strong> anytime to jump straight back to your slides.
           </div>
         </div>
       `,
       `
         <div class="preview-pill-row">
-          <span class="step-chip red">Step 03 · 10-Second Red Alert</span>
-          <span class="preview-sub-chip">Auto-closes distraction tab</span>
+          <span class="step-chip red">Step 03 · Return to Work</span>
+          <span class="preview-sub-chip">Optional 5-minute break</span>
         </div>
         <div class="preview-stage-center" style="flex-direction:column;gap:16px;">
           <div class="fp-beam-wrap fp-beam-red">
@@ -1584,14 +1590,14 @@
               <div class="fp-icon-badge red">📊</div>
               <div>
                 <span class="fp-label">Closing tab in...</span>
-                <span class="fp-task">Finish Q3 Product Pitch Deck</span>
+                <span class="fp-task">Finish Presentation Slides</span>
               </div>
               <span class="fp-timer">00:07</span>
               <button class="fp-back-btn" onclick="setHowStep(0)">← Back</button>
             </div>
           </div>
           <div style="font-size:12.5px;color:#fca5a5;text-align:center;">
-            At 00:00, YouTube closes automatically &amp; teleports you back to your slides.
+            When your 5-minute break ends, YouTube closes automatically &amp; brings you back to work.
           </div>
         </div>
       `
