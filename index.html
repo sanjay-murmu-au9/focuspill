@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusPill — Stay Locked In Without Aggressive Blockers</title>
+  <meta name="description" content="A sleek floating focus pill for Chrome that pops up when you switch tabs, reminds you what you're working on, and gently pulls you back from distractions." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0e;
+      --surface: #12141b;
+      --surface-2: #191c26;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.09), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 64px 0 44px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: #e4e4e7;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #222633;
+    }
+
+    .sub-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #71717a;
+    }
+
+    /* Interactive Demo Browser */
+    .demo-section {
+      padding: 20px 0 72px;
+    }
+
+    .demo-hint {
+      text-align: center;
+      font-size: 13px;
+      color: #6ee7b7;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .browser-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #0d0f14;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+      margin-right: 6px;
+    }
+
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl.r { background: #ef4444; }
+    .tl.y { background: #f59e0b; }
+    .tl.g { background: #10b981; }
+
+    .browser-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btab:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+
+    .btab.active {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: #ffffff;
+    }
+
+    .browser-viewport {
+      position: relative;
+      min-height: 330px;
+      padding: 28px;
+      background: linear-gradient(180deg, #131620, #0f1118);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mock-page h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .mock-page p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .mock-code {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      max-width: 480px;
+    }
+
+    .mock-feed {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .mock-thumb {
+      height: 82px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #27272a, #18181b);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #d4d4d8;
+    }
+
+    /* Live Floating Pill inside Demo */
+    .demo-pill-anchor {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+    }
+
+    .fp-beam-wrap {
+      position: relative;
+      padding: 2px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 18px rgba(16, 185, 129, 0.18);
+    }
+
+    .fp-beam-wrap.fp-beam-card { border-radius: 19px; }
+
+    .fp-beam-wrap.fp-beam-amber {
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.24);
+    }
+
+    .fp-beam-wrap::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      top: 50%;
+      left: 50%;
+      margin-left: -260px;
+      margin-top: -260px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 235deg,
+        rgba(16, 185, 129, 0.35) 280deg,
+        #34d399 330deg,
+        #d1fae5 352deg,
+        transparent 360deg
+      );
+      animation: spin 3.2s linear infinite;
+    }
+
+    .fp-beam-wrap.fp-beam-amber::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 220deg,
+        rgba(245, 158, 11, 0.4) 275deg,
+        #fbbf24 328deg,
+        #fef3c7 352deg,
+        transparent 360deg
+      );
+      animation-duration: 2.2s;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .fp-pill {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .fp-beam-wrap .fp-pill,
+    .fp-beam-wrap .fp-card {
+      border-color: transparent;
+    }
+
+    .fp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+    }
+
+    .fp-dot.amber {
+      background: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+    }
+
+    .fp-icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .fp-icon-badge.amber { border-color: rgba(245, 158, 11, 0.7); }
+
+    .fp-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .fp-task {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .fp-timer {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .fp-back-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fp-card {
+      position: relative;
+      z-index: 1;
+      width: 300px;
+      padding: 15px;
+      border-radius: 17px;
+      background: rgba(18, 18, 22, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fp-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .fp-card-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .fp-card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fp-card-actions .fp-back-btn {
+      flex: 1;
+      border-radius: 10px;
+      padding: 9px;
+    }
+
+    .fp-snooze {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d4d4d8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Stats & Features */
+    .section {
+      padding: 40px 0 64px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .big-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: #6ee7b7;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .info-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #71717a;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #a1a1aa;
+      text-decoration: none;
+    }
+
+    footer a:hover { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        FocusPill
+      </a>
+      <div class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#why">Why It Works</a>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">✨ Free Chrome Extension • 100% Local &amp; Private</div>
+      <h1><span class="gradient-text">Stop drifting across tabs.<br />Keep your goal floating in sight.</span></h1>
+      <p class="subtitle">
+        FocusPill is a gentle, Wispr Flow–inspired floating focus pill for Chrome. It stays quiet while you work—and lights up with a rotating border beam the moment you drift away.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo" id="cta-chrome">Add to Chrome — It's Free</a>
+        <a class="btn btn-secondary" href="#demo">Try Interactive Demo ↓</a>
+      </div>
+      <p class="sub-note">Works on Chrome, Brave, Arc, and Edge • No account required</p>
+    </section>
+
+    <section class="demo-section" id="demo">
+      <div class="demo-hint">👇 Click the tabs below to feel how FocusPill reacts in real time</div>
+      <div class="browser-window">
+        <div class="browser-chrome">
+          <div class="traffic-lights">
+            <span class="tl r"></span>
+            <span class="tl y"></span>
+            <span class="tl g"></span>
+          </div>
+          <div class="browser-tabs">
+            <button class="btab active" data-tab="work">💻 LeetCode (Work Tab)</button>
+            <button class="btab" data-tab="other">📄 Random Article</button>
+            <button class="btab" data-tab="distraction">▶️ YouTube (Distraction)</button>
+          </div>
+        </div>
+
+        <div class="browser-viewport">
+          <div class="mock-page" id="mock-page"></div>
+          <div class="demo-pill-anchor" id="demo-pill-anchor"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <h2 class="section-title">Built around how human attention actually works</h2>
+      <div class="grid-3">
+        <div class="info-card">
+          <div class="big-num">47 sec</div>
+          <h3>Average screen span</h3>
+          <p>Research shows knowledge workers switch screens every 47 seconds—mostly from unconscious self-interruption.</p>
+        </div>
+        <div class="info-card">
+          <div class="big-num">23 min</div>
+          <h3>Refocus penalty</h3>
+          <p>One quick social media tab check costs an average of 23 minutes to regain deep flow state.</p>
+        </div>
+        <div class="info-card">
+          <div class="big-num">1 click</div>
+          <h3>Gentle pull back</h3>
+          <p>Instead of frustrating hard blockers, FocusPill shows your Work Tab's icon and teleports you straight back.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 FocusPill — Built for deep work.</span>
+      <a href="./privacy.html">Privacy Policy (100% Local Data)</a>
+    </footer>
+  </div>
+
+  <script>
+    const mockPage = document.getElementById("mock-page");
+    const pillAnchor = document.getElementById("demo-pill-anchor");
+    const tabBtns = document.querySelectorAll(".btab");
+    let currentTab = "work";
+
+    function renderDemo(tab) {
+      currentTab = tab;
+      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+
+      if (tab === "work") {
+        mockPage.innerHTML = `
+          <h3>💻 Two Sum — LeetCode</h3>
+          <p>You're in flow on your pinned Work Tab. Notice how FocusPill stays completely calm and static in the corner so it never distracts you.</p>
+          <div class="mock-code">function twoSum(nums, target) {<br/>&nbsp;&nbsp;const map = new Map();<br/>&nbsp;&nbsp;// Focus mode active...<br/>}</div>
+        `;
+        pillAnchor.innerHTML = `
+          <div class="fp-pill">
+            <span class="fp-dot"></span>
+            <div>
+              <span class="fp-label">Working on (this tab)</span>
+              <span class="fp-task">LeetCode — Two Sum</span>
+            </div>
+            <span class="fp-timer">23:37</span>
+          </div>
+        `;
+      } else if (tab === "other") {
+        mockPage.innerHTML = `
+          <h3>📄 10 Productivity Hacks You Didn't Need Right Now</h3>
+          <p>You switched away from your Work Tab. FocusPill wakes up with a smooth <strong>emerald rotating border beam</strong> and your Work Tab's icon so you can jump right back.</p>
+        `;
+        pillAnchor.innerHTML = `
+          <div class="fp-beam-wrap">
+            <div class="fp-pill">
+              <div class="fp-icon-badge">💻</div>
+              <div>
+                <span class="fp-label">Working on</span>
+                <span class="fp-task">LeetCode — Two Sum</span>
+              </div>
+              <span class="fp-timer">23:34</span>
+              <button class="fp-back-btn" id="demo-back">← Back</button>
+            </div>
+          </div>
+        `;
+      } else {
+        mockPage.innerHTML = `
+          <h3>▶️ YouTube — Recommended Feed</h3>
+          <p>You drifted to a distraction site. FocusPill expands with a warm <strong>amber rotating beam</strong> to gently interrupt autopilot.</p>
+          <div class="mock-feed">
+            <div class="mock-thumb">Top 10 Mechanical Keyboards</div>
+            <div class="mock-thumb">Day in the Life of a Dev</div>
+          </div>
+        `;
+        pillAnchor.innerHTML = `
+          <div class="fp-beam-wrap fp-beam-card fp-beam-amber">
+            <div class="fp-card">
+              <div class="fp-card-top">
+                <span>● Drifted to youtube.com?</span>
+                <span class="fp-timer">23:31</span>
+              </div>
+              <div class="fp-card-box">
+                <div class="fp-icon-badge amber">💻</div>
+                <div>
+                  <span class="fp-label">Currently working on</span>
+                  <span class="fp-task">LeetCode — Two Sum</span>
+                </div>
+              </div>
+              <div class="fp-card-actions">
+                <button class="fp-back-btn" id="demo-back">← Back to Work</button>
+                <button class="fp-snooze" id="demo-snooze">5m Break</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const backBtn = document.getElementById("demo-back");
+      if (backBtn) backBtn.addEventListener("click", () => renderDemo("work"));
+      const snoozeBtn = document.getElementById("demo-snooze");
+      if (snoozeBtn) snoozeBtn.addEventListener("click", () => renderDemo("other"));
+    }
+
+    tabBtns.forEach((btn) => btn.addEventListener("click", () => renderDemo(btn.dataset.tab)));
+    renderDemo("work");
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FocusPill</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --card: #14161d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 48px 20px 80px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 17px;
+      margin-top: 26px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    p, li {
+      color: #d4d4d8;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    .highlight {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #d1fae5;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="./index.html">← Back to FocusPill</a>
+    <main class="card">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 28, 2026</p>
+
+      <div class="highlight">
+        <strong>TL;DR:</strong> FocusPill runs 100% locally in your browser. We do not collect, track, sell, or transmit your browsing history, tasks, or personal information to any external server.
+      </div>
+
+      <h2>1. Data Stored Locally</h2>
+      <p>FocusPill uses Chrome's built-in <code>chrome.storage.local</code> API strictly on your device to save:</p>
+      <ul>
+        <li>Your current focus task, daily task list, and timer state.</li>
+        <li>Your pinned Work Tab reference (URL, title, and favicon) so the "Back to Work" button can return you to that tab.</li>
+        <li>Your customizable distraction domains list, pill display mode, and saved screen position.</li>
+        <li>Daily focus counts (minutes focused, tasks completed, and drifts saved).</li>
+      </ul>
+
+      <h2>2. Zero Data Collection or Transmission</h2>
+      <p>FocusPill does not operate a backend server, does not use third-party analytics or tracking scripts, and never sends your browsing activity or tasks over the network. You can clear all stored data at any time by removing the extension from Chrome.</p>
+
+      <h2>3. Why FocusPill Requests Browser Permissions</h2>
+      <ul>
+        <li><strong>tabs &amp; host permissions:</strong> Used locally to display the floating FocusPill overlay when you switch tabs and to check if the current tab matches your local distraction list.</li>
+        <li><strong>storage:</strong> Used to persist your tasks and preferences locally.</li>
+        <li><strong>alarms &amp; notifications:</strong> Used to notify you when a focus timer finishes.</li>
+      </ul>
+
+      <h2>4. Contact</h2>
+      <p>If you have any questions about this Privacy Policy, please reach out via the support link on the FocusPill Chrome Web Store page.</p>
+    </main>
+  </div>
+</body>
+</html>
