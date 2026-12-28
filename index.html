@@ -25,14 +25,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       background: var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
       line-height: 1.55;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .serif-italic {
@@ -117,6 +117,7 @@
        ============================================================ */
     .hero-wrap {
       position: relative;
+      overflow-x: clip;
       padding: 58px 0 42px;
       background:
         radial-gradient(ellipse 60% 55% at 82% 28%, rgba(16, 185, 129, 0.16), transparent 68%),
@@ -1131,20 +1132,139 @@
     }
 
     @media (max-width: 900px) {
-      .hero-stage, .how-grid, .science-grid { grid-template-columns: 1fr; }
+      .hero-stage, .how-grid, .science-grid { grid-template-columns: 1fr; gap: 28px; }
       .stage-bar { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.nav-cta) { display: none; }
     }
 
-    @media (max-width: 600px) {
-      .stage-bar { grid-template-columns: 1fr; }
-      .hero-wrap { padding: 36px 0 32px; }
-      .deck-stage-body { padding: 14px 14px 92px; }
-      .deck-pill-showcase { right: 10px; bottom: 12px; left: 10px; }
-      .fp-card { width: 100%; }
-      .fp-pill { max-width: 100%; gap: 8px; padding: 8px 11px; }
+    @media (max-width: 768px) {
+      .container { padding: 0 18px; }
+      nav { height: 58px; }
+      .nav-cta { padding: 7px 13px; font-size: 12.5px !important; }
+
+      /* Mobile Hero — Clean, app-like vertical rhythm */
+      .hero-wrap { padding: 28px 0 36px; }
+      .hero-stage { min-height: auto; gap: 26px; }
+      .hero-copy h1 { font-size: 36px; line-height: 1.08; margin-bottom: 14px; }
+      .hero-sub { font-size: 15px; margin-bottom: 8px; }
+      .hero-sub-strong { font-size: 14px; margin-bottom: 22px; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+      .hero-actions .btn-primary { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+      .hero-actions .btn-link { text-align: center; padding: 4px 0; }
+      .hero-meta { text-align: center; margin-top: 14px; font-size: 12px; }
+
+      /* Mobile Hero Preview Card — Zero overlap, crisp stacked layout */
+      .hero-deck-col { padding-top: 6px; }
+      .ambient-orb { width: 110px; height: 110px; top: -8px; right: 4px; opacity: 0.55; }
+      .deck-tabs-peek {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-left: 0;
+        margin-bottom: 10px;
+      }
+      .deck-tabs-peek::-webkit-scrollbar { display: none; }
+      .deck-peek { flex-shrink: 0; font-size: 10.5px; height: 28px; padding: 0 12px; }
+
+      .deck-card { min-height: auto; border-radius: 18px; }
+      .deck-chrome-bar { padding: 9px 12px 0; gap: 8px; }
+      .deck-btab { padding: 6px 9px; font-size: 11px; }
+      .deck-address-bar { padding: 7px 12px; }
+      .deck-url { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      .deck-stage-body {
+        padding: 14px;
+        min-height: auto;
+        gap: 14px;
+      }
+
+      .deck-pill-showcase {
+        position: static;
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .deck-pill-showcase > .fp-pill,
+      .deck-pill-showcase > .fp-beam-wrap {
+        width: 100%;
+      }
+
+      .fp-pill {
+        width: 100%;
+        padding: 10px 12px;
+        gap: 9px;
+      }
+
+      .fp-pill > div:not(.fp-icon-badge) {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .fp-task {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12.5px;
+      }
+
+      .fp-card { width: 100%; padding: 14px; }
+      .fp-card-actions { flex-wrap: nowrap; }
+      .fp-card-actions .fp-back-btn,
+      .fp-card-actions .fp-snooze { padding: 10px 10px; font-size: 12px; }
+
+      /* Compact 2x2 Stage Switcher on Mobile */
+      .stage-bar {
+        margin-top: 16px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .stage-btn { padding: 11px 12px 13px; border-radius: 12px; }
+      .stage-top { font-size: 10.5px; margin-bottom: 2px; }
+      .stage-desc { display: none; }
+
+      /* Mobile "How It Works" — Segmented Tabs + Unified Preview */
       .how-section { padding: 56px 0; }
-      .how-preview-body { padding: 20px; }
+      .how-heading { font-size: 28px; margin-bottom: 24px; }
+      .how-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .how-step-btn {
+        padding: 12px 10px;
+        border-radius: 13px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .how-step-meta {
+        justify-content: center;
+        margin-bottom: 4px;
+        font-size: 10px;
+      }
+      .how-step-tag,
+      .how-step-desc { display: none; }
+      .how-step-title { font-size: 12px; line-height: 1.3; margin-bottom: 0; }
+
+      .how-preview { min-height: 300px; border-radius: 20px; }
+      .how-preview-body { padding: 18px; gap: 16px; }
+      .preview-stage-center { width: 100%; }
+      .preview-stage-center .fp-beam-wrap,
+      .preview-stage-center .fp-card { width: 100%; }
+      .how-preview-footer {
+        padding: 14px 18px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .how-preview-footer .btn-primary { width: 100%; justify-content: center; }
+
+      /* Science & Footer */
+      .science-section { padding: 48px 0; }
+      .science-card { padding: 20px; }
+      .science-num { font-size: 30px; }
+      footer { flex-direction: column; text-align: center; padding: 24px 0 36px; }
     }
   </style>
 </head>
