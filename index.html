@@ -372,137 +372,76 @@
     .deck-stage-body {
       position: relative;
       flex: 1;
-      padding: 18px 18px 82px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 278px;
+      padding: 0;
+      background: #ffffff;
+      aspect-ratio: 16 / 10;
+      min-height: 310px;
+      overflow: hidden;
     }
 
-    /* Realistic Mini-Page Mockups inside Hero Browser */
-    .mini-code-card {
-      background: #0c0e14;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 13px 15px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      line-height: 1.65;
-      color: #d4d4d8;
+    .deck-web-viewport {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
     }
 
-    .mini-code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    .deck-web-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 0.35s ease, transform 0.45s ease, filter 0.35s ease;
+      pointer-events: none;
     }
 
-    .mini-badge-pass {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      padding: 2px 8px;
-      border-radius: 999px;
+    .deck-web-shot.active {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .c-kw { color: #c084fc; }
-    .c-fn { color: #60a5fa; }
-    .c-cm { color: #71717a; }
-    .c-num { color: #fbbf24; }
-
-    .mini-hn-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+    .deck-stage-body.is-closing .deck-web-shot.active {
+      filter: brightness(0.86) saturate(0.85);
     }
 
-    .mini-hn-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+    .deck-stage-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 17, 23, 0) 48%,
+        rgba(15, 17, 23, 0.22) 100%
+      );
+      transition: background 0.35s ease;
+      z-index: 2;
     }
 
-    .mini-hn-up {
-      font-size: 10px;
-      color: #fb923c;
-      font-weight: 700;
-      padding-top: 2px;
-    }
-
-    .mini-hn-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #e4e4e7;
-      line-height: 1.35;
-    }
-
-    .mini-hn-meta {
-      font-size: 10.5px;
-      color: #71717a;
-      margin-top: 2px;
-    }
-
-    .mini-x-post {
-      padding: 13px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      opacity: 0.72;
-    }
-
-    .mini-x-head {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 8px;
-    }
-
-    .mini-x-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .mini-x-body {
-      font-size: 12.5px;
-      color: #d4d4d8;
-      line-height: 1.45;
-    }
-
-    .mini-x-actions {
-      display: flex;
-      gap: 18px;
-      margin-top: 9px;
-      font-size: 11px;
-      color: #71717a;
+    .deck-stage-body.is-closing .deck-stage-scrim {
+      background: radial-gradient(
+        ellipse at 80% 85%,
+        rgba(220, 38, 38, 0.32),
+        rgba(15, 17, 23, 0.28) 70%
+      );
     }
 
     .deck-pill-showcase {
       position: absolute;
-      bottom: 16px;
-      right: 16px;
+      bottom: 14px;
+      right: 14px;
       z-index: 5;
       display: flex;
       justify-content: flex-end;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.38));
+    }
+
+    .deck-pill-showcase .fp-card {
+      width: 316px;
+      padding: 13px 14px;
+      gap: 9px;
     }
 
     /* Bottom 4-Stage Interactive Switcher (Rubicbox-inspired) */
@@ -1173,15 +1112,34 @@
       .deck-url { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
       .deck-stage-body {
-        padding: 14px;
+        padding: 0;
         min-height: auto;
-        gap: 14px;
+        aspect-ratio: auto;
+        background: #0f1117;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .deck-web-viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #ffffff;
+        overflow: hidden;
       }
 
       .deck-pill-showcase {
         position: static;
         width: 100%;
+        padding: 12px;
+        background: #0f1117;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
         justify-content: stretch;
+        filter: none;
+      }
+
+      .deck-pill-showcase .fp-card {
+        width: 100%;
       }
 
       .deck-pill-showcase > .fp-pill,
@@ -1328,8 +1286,13 @@
             <div class="deck-address-bar">
               <span class="deck-url">🔒 <span id="hero-url">docs.google.com/document/project-report</span></span>
             </div>
-            <div class="deck-stage-body">
-              <div id="hero-page-ui"></div>
+            <div class="deck-stage-body" id="hero-stage-body">
+              <div class="deck-web-viewport">
+                <img class="deck-web-shot active" id="shot-0" src="./images/tab-docs.jpg" alt="Project Report light-mode document editor" />
+                <img class="deck-web-shot" id="shot-1" src="./images/tab-news.jpg" alt="Daily Pulse light-mode news article" />
+                <img class="deck-web-shot" id="shot-2" src="./images/tab-youtube.jpg" alt="YouTube light-mode video watch page" />
+                <div class="deck-stage-scrim"></div>
+              </div>
               <div class="deck-pill-showcase" id="hero-pill-slot"></div>
             </div>
           </div>
@@ -1486,19 +1449,11 @@
     /* ================= HERO 4-STAGE DECK ================= */
     const heroStages = [
       {
-        url: "docs.google.com/document/project-report",
+        url: "docs.google.com/document/q3-product-launch-report",
         activeTab: 0,
+        shotIdx: 0,
+        closing: false,
         orb: "",
-        pageUi: `
-          <div class="mini-code-card" style="font-family:'Plus Jakarta Sans',sans-serif;">
-            <div class="mini-code-head">
-              <span>📄 Q3 Project Proposal</span>
-              <span class="mini-badge-pass">● Main Work Tab</span>
-            </div>
-            <div style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:6px;">1. Executive Summary</div>
-            <div style="font-size:12px;color:#a1a1aa;line-height:1.55;">Our goal this quarter is to launch on schedule and cut wasted meeting time by 30%. FocusPill stays quiet in the corner while you write.</div>
-          </div>
-        `,
         pill: `
           <div class="fp-pill">
             <span class="fp-dot"></span>
@@ -1511,27 +1466,11 @@
         `
       },
       {
-        url: "bbc.com/news/technology",
+        url: "dailypulse.news/design/next-gen-tools",
         activeTab: 1,
+        shotIdx: 1,
+        closing: false,
         orb: "",
-        pageUi: `
-          <div class="mini-hn-list">
-            <div class="mini-hn-row">
-              <span class="mini-hn-up">📰</span>
-              <div>
-                <div class="mini-hn-title">Why checking just one extra tab breaks your concentration</div>
-                <div class="mini-hn-meta">Technology • 4 min read</div>
-              </div>
-            </div>
-            <div class="mini-hn-row">
-              <span class="mini-hn-up">💡</span>
-              <div>
-                <div class="mini-hn-title">Simple habits that help remote workers finish by 5 PM</div>
-                <div class="mini-hn-meta">Worklife • 3 min read</div>
-              </div>
-            </div>
-          </div>
-        `,
         pill: `
           <div class="fp-beam-wrap">
             <div class="fp-pill">
@@ -1547,21 +1486,11 @@
         `
       },
       {
-        url: "youtube.com/watch",
+        url: "youtube.com/watch?v=emerald-valleys",
         activeTab: 2,
+        shotIdx: 2,
+        closing: false,
         orb: "stage-amber",
-        pageUi: `
-          <div class="mini-x-post">
-            <div class="mini-x-head">
-              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#dc2626);">▶</div>
-              <div>
-                <div style="font-size:12.5px;font-weight:700;color:#fff;">YouTube — Recommended for you</div>
-                <div style="font-size:11px;color:#71717a;">12M views • 18:42</div>
-              </div>
-            </div>
-            <div class="mini-x-body">You opened YouTube for "just one quick video" — FocusPill gently reminds you of your report so you don't lose an hour.</div>
-          </div>
-        `,
         pill: `
           <div class="fp-beam-wrap fp-beam-card fp-beam-amber">
             <div class="fp-card">
@@ -1587,19 +1516,9 @@
       {
         url: "youtube.com — closing in 00:08",
         activeTab: 2,
+        shotIdx: 2,
+        closing: true,
         orb: "stage-red",
-        pageUi: `
-          <div class="mini-x-post" style="border-color:rgba(239,68,68,0.28);">
-            <div class="mini-x-head">
-              <div class="mini-x-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">⏰</div>
-              <div>
-                <div style="font-size:12.5px;font-weight:700;color:#fff;">Your 5-minute break is ending</div>
-                <div style="font-size:11px;color:#fca5a5;">This tab will close automatically at 00:00</div>
-              </div>
-            </div>
-            <div class="mini-x-body">In the final 10 seconds, FocusPill turns bright red so you're ready—then closes YouTube and takes you straight back to your report.</div>
-          </div>
-        `,
         pill: `
           <div class="fp-beam-wrap fp-beam-red">
             <div class="fp-pill">
@@ -1620,7 +1539,8 @@
     let heroTimer = null;
     const heroOrb = document.getElementById("hero-orb");
     const heroUrl = document.getElementById("hero-url");
-    const heroPageUi = document.getElementById("hero-page-ui");
+    const heroStageBody = document.getElementById("hero-stage-body");
+    const heroShots = document.querySelectorAll(".deck-web-shot");
     const heroSlot = document.getElementById("hero-pill-slot");
     const stageBtns = document.querySelectorAll(".stage-btn");
     const heroBtabs = document.querySelectorAll(".deck-btab");
@@ -1630,7 +1550,8 @@
       const data = heroStages[idx];
       heroOrb.className = `ambient-orb ${data.orb}`;
       heroUrl.textContent = data.url;
-      heroPageUi.innerHTML = data.pageUi;
+      heroStageBody.classList.toggle("is-closing", Boolean(data.closing));
+      heroShots.forEach((img, i) => img.classList.toggle("active", i === data.shotIdx));
       heroSlot.innerHTML = data.pill;
 
       heroBtabs.forEach((t, i) => t.classList.toggle("active", i === data.activeTab));
