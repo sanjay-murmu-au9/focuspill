@@ -1893,30 +1893,48 @@
       fbStatus.className = "fb-status";
       fbStatus.textContent = "";
 
-      const payload = {
-        _subject: `FocusPill Feedback: ${selectedVote}`,
-        verdict: selectedVote,
-        feedback: fbMsg.value.trim() || "(Quick vote only)",
-        waitlist_email: fbEmail.value.trim() || "(Not provided)",
-        source: window.location.href
-      };
+      const feedbackText = fbMsg.value.trim() || "(Quick vote only)";
+      const waitlistEmail = fbEmail.value.trim() || "(Not provided)";
+      const subject = `FocusPill Feedback: ${selectedVote}`;
+
+      const formData = new FormData();
+      formData.append("_subject", subject);
+      formData.append("_captcha", "false");
+      formData.append("_template", "table");
+      formData.append("verdict", selectedVote);
+      formData.append("feedback", feedbackText);
+      formData.append("waitlist_email", waitlistEmail);
+      formData.append("source", window.location.href);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
 
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${FEEDBACK_EMAIL}`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload)
+          headers: { Accept: "application/json" },
+          body: formData,
+          signal: controller.signal
         });
-        if (!res.ok) throw new Error("Submit failed");
+        clearTimeout(timeoutId);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Submit failed");
+        }
         fbStatus.textContent = "✓ Thanks! Your feedback was sent.";
         fbMsg.value = "";
         fbEmail.value = "";
         fbSubmitBtn.textContent = "Sent ✓";
+        setTimeout(() => {
+          fbSubmitBtn.disabled = false;
+          fbSubmitBtn.textContent = "Send Feedback →";
+        }, 3000);
       } catch {
+        clearTimeout(timeoutId);
         fbStatus.className = "fb-status error";
-        fbStatus.textContent = "Could not send automatically — opening email instead.";
-        const body = encodeURIComponent(`Verdict: ${selectedVote}\nFeedback: ${payload.feedback}\nWaitlist Email: ${payload.waitlist_email}`);
-        window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${body}`;
+        fbStatus.textContent = "Took too long — opening your email app instead.";
+        const body = encodeURIComponent(`Verdict: ${selectedVote}\nFeedback: ${feedbackText}\nWaitlist Email: ${waitlistEmail}`);
+        window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
         fbSubmitBtn.disabled = false;
         fbSubmitBtn.textContent = "Send Feedback →";
       }
