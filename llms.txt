@@ -1,0 +1,23 @@
+# FocusPill — Floating Focus Reminder for Microsoft Edge & Chrome
+
+> FocusPill is a free, 100% local browser extension that helps people stay focused on one active task without harsh website blockers. Instead of locking sites out, it floats a calm, glowing reminder pill in the corner whenever you switch tabs or drift to distracting sites like YouTube, X, Instagram, or Reddit.
+
+## Key Links
+- Homepage: https://focuspill.tezshop.in/
+- Microsoft Edge Add-ons Store (1-click install): https://microsoftedge.microsoft.com/addons/detail/inaclbnfjfnglihnmlbhhjkmpfbjaaam
+- Privacy Policy: https://focuspill.tezshop.in/privacy.html
+- Chrome Preview (.zip): https://focuspill.tezshop.in/downloads/focus-pill-v0.1.0.zip
+
+## Core Features
+- **Instant Work Tab Pinning:** Type what you're working on directly in the floating card on any tab; FocusPill remembers that tab (and its favicon) as your main Work Tab.
+- **Gentle Floating Reminder Pill:** When you switch away to another tab, a compact floating pill with a rotating emerald glow reminds you of your active task and offers a 1-click "← Back" button to jump straight back to work.
+- **Friendly Distraction Nudge + 5-Min Auto-Close:** Visiting distracting websites (YouTube, X, Instagram, Reddit, Facebook, TikTok, Netflix, LinkedIn — customizable) shows an amber nudge card with "← Back to Work" or an optional "5m → Close" break that turns red during the final 10 seconds and closes the distraction tab automatically.
+- **Beat-the-Clock Celebration:** Completing your task before the timer hits 00:00 triggers a joyful full-screen emoji & confetti celebration burst.
+- **Respectful Auto-Backoff:** If you're casually browsing without starting a task, FocusPill steps aside automatically for 45 minutes and checks back gently later.
+- **100% Private & Local:** Runs entirely in browser local storage (`chrome.storage.local`). No account, no sign-up, no backend servers, and zero browsing-history tracking.
+
+## Who It's For
+Students, writers, remote workers, developers, and anyone with tab-switching habits or ADHD who finds strict website blockers (like Cold Turkey, StayFocusd, or Freedom) frustrating and wants a gentle, visual reminder instead.
+
+## Pricing
+100% Free.
