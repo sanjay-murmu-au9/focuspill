@@ -4,22 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — FocusPill</title>
+  <link rel="canonical" href="https://focuspill.tezshop.in/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light;
+      --bg: #f4f8f5;
+      --bg-deep: #e9f2ec;
+      --card: #ffffff;
+      --border: rgba(18, 23, 21, 0.09);
+      --text: #121715;
+      --text-2: #46524c;
+      --muted: #64726b;
+      --accent: #1f7a55;
+      --highlight-bg: #e9f2ec;
+      --highlight-border: rgba(31, 122, 85, 0.28);
+      --highlight-text: #123c2b;
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 44px -22px rgba(14, 40, 30, 0.22);
+    }
+
+    [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0b0c10;
-      --card: #14161d;
+      --bg: #08090d;
+      --bg-deep: #11131a;
+      --card: #11131a;
       --border: rgba(255, 255, 255, 0.09);
       --text: #f4f4f5;
+      --text-2: #b4b4be;
       --muted: #a1a1aa;
-      --accent: #10b981;
+      --accent: #6ee7b7;
+      --highlight-bg: rgba(16, 185, 129, 0.12);
+      --highlight-border: rgba(16, 185, 129, 0.3);
+      --highlight-text: #d1fae5;
+      --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.7;
       padding: 48px 20px 80px;
     }
@@ -32,33 +59,37 @@
       color: var(--accent);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 24px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 36px;
+      box-shadow: var(--shadow-card);
     }
     h1 {
       font-size: 28px;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       margin-bottom: 6px;
+      color: var(--text);
     }
     .updated {
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     h2 {
       font-size: 17px;
+      font-weight: 700;
       margin-top: 26px;
       margin-bottom: 8px;
-      color: #ffffff;
+      color: var(--text);
     }
     p, li {
-      color: #d4d4d8;
+      color: var(--text-2);
       font-size: 15px;
       margin-bottom: 12px;
     }
@@ -66,14 +97,22 @@
       padding-left: 20px;
       margin-bottom: 14px;
     }
+    code {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--accent);
+    }
     .highlight {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 12px;
-      padding: 14px 16px;
-      color: #d1fae5;
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: var(--highlight-text);
       margin: 18px 0;
-      font-size: 14px;
+      font-size: 14.5px;
     }
   </style>
 </head>
@@ -82,35 +121,40 @@
     <a class="back-link" href="./index.html">← Back to FocusPill</a>
     <main class="card">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: December 28, 2026</p>
+      <p class="updated">Last updated: January 2, 2027</p>
 
       <div class="highlight">
         <strong>TL;DR:</strong> FocusPill runs 100% locally in your browser. We do not collect, track, sell, or transmit your browsing history, tasks, or personal information to any external server.
       </div>
 
       <h2>1. Data Stored Locally</h2>
-      <p>FocusPill uses Chrome's built-in <code>chrome.storage.local</code> API strictly on your device to save:</p>
+      <p>FocusPill uses your browser's built-in <code>chrome.storage.local</code> API strictly on your device to save:</p>
       <ul>
-        <li>Your current focus task, daily task list, and timer state.</li>
+        <li>Your current focus task, daily task list, optional first name, and timer state.</li>
         <li>Your pinned Work Tab reference (URL, title, and favicon) so the "Back to Work" button can return you to that tab.</li>
         <li>Your customizable distraction domains list, pill display mode, and saved screen position.</li>
         <li>Daily focus counts (minutes focused, tasks completed, and drifts saved).</li>
       </ul>
 
       <h2>2. Zero Data Collection or Transmission</h2>
-      <p>FocusPill does not operate a backend server, does not use third-party analytics or tracking scripts, and never sends your browsing activity or tasks over the network. You can clear all stored data at any time by removing the extension from Chrome.</p>
+      <p>FocusPill does not operate a backend server, does not use third-party analytics or tracking scripts inside the extension, and never sends your browsing activity or tasks over the network. You can clear all stored data at any time by removing the extension from Microsoft Edge or Google Chrome.</p>
 
       <h2>3. Why FocusPill Requests Browser Permissions</h2>
       <ul>
         <li><strong>tabs &amp; host permissions:</strong> Used locally to display the floating FocusPill overlay when you switch tabs and to check if the current tab matches your local distraction list.</li>
         <li><strong>storage:</strong> Used to persist your tasks and preferences locally.</li>
-        <li><strong>alarms &amp; notifications:</strong> Used to notify you when a focus timer finishes.</li>
+        <li><strong>alarms &amp; notifications:</strong> Used to notify you when a focus timer finishes or gently check back after a break.</li>
       </ul>
 
       <h2>4. Contact</h2>
-      <p>If you have any questions about this Privacy Policy, please reach out via the support link on the FocusPill Chrome Web Store page.</p>
+      <p>If you have any questions about this Privacy Policy, email <a href="mailto:dev.sanjaymurmu@gmail.com" style="color:var(--accent);font-weight:600;">dev.sanjaymurmu@gmail.com</a>.</p>
     </main>
   </div>
+  <script>
+    if (localStorage.getItem("fp-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2ba50e1bbaea49fca2da6c79da2f251d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
