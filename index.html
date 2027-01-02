@@ -27,11 +27,27 @@
   <meta name="twitter:description" content="Gentle floating focus pill + 5-min auto-close break instead of harsh website blockers. 100% private and free." />
   <meta name="twitter:image" content="https://focuspill.tezshop.in/images/og-preview.jpg" />
 
-  <!-- Structured Data (SEO + GEO for Bing, Google, Copilot, ChatGPT, Perplexity) -->
+  <!-- Structured Data (SEO + GEO + AEO for Google AI Overviews, ChatGPT, Perplexity, Copilot, Claude) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "FocusPill",
+        "url": "https://focuspill.tezshop.in/"
+      },
+      {
+        "@type": "Organization",
+        "name": "FocusPill",
+        "url": "https://focuspill.tezshop.in/",
+        "logo": "https://focuspill.tezshop.in/favicon.svg",
+        "sameAs": [
+          "https://microsoftedge.microsoft.com/addons/detail/inaclbnfjfnglihnmlbhhjkmpfbjaaam",
+          "https://alternativeto.net/software/focuspill/",
+          "https://github.com/sanjay-murmu-au9/focuspill"
+        ]
+      },
       {
         "@type": "SoftwareApplication",
         "name": "FocusPill — Floating Focus Reminder",
@@ -60,14 +76,55 @@
         ]
       },
       {
+        "@type": "HowTo",
+        "name": "How to stop tab-switching without strict website blockers using FocusPill",
+        "description": "Stay focused on your active browser tab using a gentle floating reminder instead of harsh website lockouts.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Type your active task",
+            "text": "Install FocusPill from Microsoft Edge Add-ons or Chrome, type what you are working on in the floating card, and pick a timer. FocusPill pins that tab as your Work Tab."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Get a gentle floating nudge when you drift",
+            "text": "Whenever you switch tabs or open YouTube, X, Instagram, or Reddit, FocusPill floats a compact reminder pill showing your task and a 1-click Back to Work button."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Return in 1 click or take a 5-minute auto-closing break",
+            "text": "Click Back to Work to jump straight back to your pinned tab, or choose the optional 5-minute break that turns red in the last 10 seconds and closes the distraction tab automatically."
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is FocusPill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FocusPill is a free, 100% local browser extension for Microsoft Edge and Google Chrome that prevents unconscious tab-switching without harsh website blockers. It floats a compact reminder of your active task with a 1-click Back to Work button and an optional 5-minute auto-closing distraction break."
+            }
+          },
           {
             "@type": "Question",
             "name": "How is FocusPill different from strict website blockers like Cold Turkey or StayFocusd?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Instead of harshly locking you out of websites (which often causes frustration and makes people disable blockers), FocusPill gently floats a small reminder of your current task when you drift to distracting sites and gives you a 1-click Back to Work button or a timed 5-minute break that closes the tab automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is FocusPill good for ADHD or compulsive tab-switching?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because FocusPill keeps your current task visually anchored in the corner of every tab without jarring lock screens, it works especially well for ADHD working-memory drift and autopilot tab-switching."
             }
           },
           {
@@ -1401,6 +1458,85 @@
       color: var(--text-2);
     }
 
+    /* AEO Direct-Answer & Comparison Table */
+    .aeo-section {
+      padding: 40px 0 24px;
+    }
+
+    .aeo-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .aeo-summary-card h2 {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 8px 0 10px;
+      color: var(--text);
+    }
+
+    .aeo-summary-card p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-2);
+      max-width: 78ch;
+    }
+
+    .compare-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+    }
+
+    .compare-wrap h2 {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 13.5px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .compare-table th {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-deep);
+    }
+
+    .compare-table th:first-child { border-radius: 10px 0 0 10px; }
+    .compare-table th:last-child { border-radius: 0 10px 10px 0; }
+
+    .compare-table td.fp-col,
+    .compare-table th.fp-col {
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0 44px;
@@ -1847,7 +1983,77 @@
     </div>
   </section>
 
-  <!-- FAQ SECTION (SEO + GEO) -->
+  <!-- AEO DIRECT ANSWER & COMPETITOR COMPARISON -->
+  <section class="aeo-section" id="compare">
+    <div class="container">
+      <div class="aeo-summary-card">
+        <div class="eyebrow-pill">Quick Answer</div>
+        <h2>What is FocusPill?</h2>
+        <p><strong>FocusPill</strong> is a free, 100% local browser extension for Microsoft Edge and Google Chrome that stops unconscious tab-switching without harsh website blockers. Instead of locking you out of sites, it floats a compact reminder of your active task with a 1-click <strong>← Back to Work</strong> button and an optional 5-minute auto-closing break.</p>
+      </div>
+
+      <div class="compare-wrap">
+        <h2>FocusPill vs. Traditional Website Blockers</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="fp-col">FocusPill</th>
+              <th>StayFocusd</th>
+              <th>Cold Turkey</th>
+              <th>Freedom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core approach</td>
+              <td class="fp-col">Gentle floating task reminder</td>
+              <td>Hard daily site lockout</td>
+              <td>Strict system-wide lockout</td>
+              <td>Scheduled cross-device blocker</td>
+            </tr>
+            <tr>
+              <td>Price</td>
+              <td class="fp-col">100% Free</td>
+              <td>Free (limited) / Paid</td>
+              <td>Free / $39 Pro</td>
+              <td>Paid subscription (~$40/yr)</td>
+            </tr>
+            <tr>
+              <td>Account / Sign-up</td>
+              <td class="fp-col">None required</td>
+              <td>Optional</td>
+              <td>Desktop app required</td>
+              <td>Account required</td>
+            </tr>
+            <tr>
+              <td>100% Local Privacy</td>
+              <td class="fp-col">Yes (zero telemetry)</td>
+              <td>Partial (analytics)</td>
+              <td>Yes (desktop)</td>
+              <td>Cloud-synced</td>
+            </tr>
+            <tr>
+              <td>1-Click Back to Work Tab</td>
+              <td class="fp-col">Yes (auto-pins work tab)</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Timed 5-Min Auto-Close Break</td>
+              <td class="fp-col">Yes (gentle red countdown)</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION (SEO + GEO + AEO) -->
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-head">
